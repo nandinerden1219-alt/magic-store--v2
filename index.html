@@ -12,11 +12,11 @@
 <meta property="og:title" content="Magic Store">
 <meta property="og:description" content="Худалдагчгүй, 24/7 ажилладаг ухаалаг автомат дэлгүүр. Оффис, сургууль, эмнэлэг, хотхонд.">
 <!-- TODO: нийтлэхээс өмнө og:image (1200x630) болон canonical хаягаа нэмэх -->
-<link rel="icon" type="image/png" href="img/logo.png">
-<link rel="apple-touch-icon" href="img/logo.png">
+<link rel="icon" type="image/png" sizes="64x64" href="img/favicon.png">
+<link rel="apple-touch-icon" sizes="180x180" href="img/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Unbounded:wght@700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Montserrat:ital,wght@1,300;1,700&family=Anybody:wdth,wght@150,400;150,900&display=swap" rel="stylesheet">
 <script src="https://unpkg.com/@phosphor-icons/web@2.1.1" defer></script>
 <script>document.documentElement.classList.add('js')</script>
 <script type="application/ld+json">
@@ -47,7 +47,7 @@
   --sp-1:4px; --sp-2:8px; --sp-3:12px; --sp-4:16px; --sp-5:24px; --sp-6:32px; --sp-7:48px;
   --sec:clamp(40px,6vw,96px);
   --gut:clamp(16px,4vw,40px);
-  --nav-h:72px;
+  --nav-h:72px; --nav-b:calc(clamp(10px,2.9vw,42px) + clamp(60px,5.8vw,83px)); --pays-h:clamp(110px,10.7vw,155px);
   --ease:cubic-bezier(.22,1,.36,1);
   --sans:"Manrope",system-ui,sans-serif;
   --display:"Manrope",system-ui,sans-serif;
@@ -61,23 +61,21 @@ button,input,select,textarea{font:inherit;color:inherit}
 button{background:none;border:0;cursor:pointer}
 ul,ol{list-style:none}
 img{max-width:100%}
-.wrap{max-width:1200px;margin:0 auto;padding:0 var(--gut)}
+.wrap{width:100%;max-width:1200px;margin:0 auto;padding:0 var(--gut)} /* width:100% — grid хэсэг дотор агуулгаараа нарийсч/өргөсөхгүй */
 .sec{padding:var(--sec) 0}
 .rule{padding-top:0}
 .rule>.wrap{padding-top:var(--sec);border-top:1px solid var(--line)}
-.h2{font-size:clamp(32px,4.6vw,60px);font-weight:700;line-height:1.08;letter-spacing:-.04em;text-wrap:balance;text-align:center}
+.h2{font-size:clamp(28px,min(4.6vw,7.5svh),60px);font-weight:700;line-height:1.08;letter-spacing:-.04em;text-wrap:balance;text-align:center}
 :focus-visible{outline:3px solid var(--purple);outline-offset:3px}
 .hero :focus-visible,.footer :focus-visible{outline-color:#fff}
+.w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.1em}
+.w>span{display:inline-block}
 .skip{position:absolute;left:12px;top:-64px;z-index:100;background:var(--deep);color:#fff;padding:var(--sp-3) var(--sp-4);border-radius:var(--r-s);text-decoration:none;font-weight:700}
 .skip:focus{top:12px}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:var(--sp-2);height:52px;padding:0 var(--sp-6);border-radius:var(--pill);font-weight:700;font-size:16px;text-decoration:none;transition:background .3s,color .3s,transform .2s}
 .btn:active{transform:scale(.98)}
 .btn--solid{background:var(--accent);color:#fff}
 .btn--solid:hover{background:var(--deep)}
-.btn--dark{background:var(--deep);color:#fff}
-.btn--dark:hover{background:var(--foot)}
-.btn--light{background:#fff;color:var(--deep)}
-.btn--light:hover{background:var(--tint)}
 
 /* ---------- Entrance: секц бүр нэг удаа, хүүхдүүд дараалан ---------- */
 .js [data-s]{opacity:0;transform:translateY(16px)}
@@ -85,101 +83,101 @@ img{max-width:100%}
 @keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
 
 /* ---------- NAV ---------- */
-.nav{position:fixed;inset:0 0 auto 0;z-index:60;background:rgba(255,255,255,.9);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 1px 0 var(--line)}
-.nav-in{max-width:1200px;margin:0 auto;padding:0 var(--gut);height:var(--nav-h);display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:var(--sp-5)}
-.logo img{display:block;width:44px;height:44px;border-radius:var(--r-s)}
+.nav{position:fixed;inset:clamp(10px,2.9vw,42px) 0 auto 0;z-index:60;padding:0 var(--gut);transition:top .45s var(--ease)}
+.nav-in{max-width:1081px;margin:0 auto;height:clamp(60px,5.8vw,83px);padding:0 var(--sp-4) 0 clamp(16px,3.4vw,48px);display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:var(--sp-5);background:#FAFAFB;border-radius:20px;box-shadow:0 20px 40px -24px rgba(40,13,56,.4);transition:height .45s var(--ease),background-color .3s,box-shadow .3s}
+/* доош гүйлгэхэд: дээд зайгүй болж, намсаж, шилэн (blur) болно — ард нь агуулга цоорхойгоор харагдахгүй */
+.nav.scrolled{top:10px}
+.nav.scrolled .nav-in{height:clamp(56px,4.6vw,66px);background-color:rgba(250,250,251,.8);-webkit-backdrop-filter:blur(16px) saturate(1.6);backdrop-filter:blur(16px) saturate(1.6);box-shadow:0 0 0 1px rgba(40,13,56,.07),0 14px 34px -18px rgba(40,13,56,.35)}
+.logo{display:inline-flex;align-items:center}
+.logo img{display:block;height:44px;width:auto}
+.footer .logo img{height:60px;width:auto} /* цагаан үсэгтэй лого (хуучин magic-store/img/logo.png-ийн нил дэвсгэрийг тунгалаг болгосон, 366×170) */
 .links{display:flex;justify-content:center;gap:var(--sp-1)}
-.links a{display:block;padding:var(--sp-2) var(--sp-4);border-radius:var(--pill);text-decoration:none;font-size:15px;font-weight:600;transition:background .3s,color .3s}
+.links a{display:block;padding:var(--sp-2) var(--sp-4);border-radius:8px;text-decoration:none;font-size:16px;font-weight:400;transition:background .3s,color .3s}
 .links a:hover{background:var(--tint)}
 .links a.on{background:var(--accent);color:#fff}
-.nav .btn{height:44px;padding:0 var(--sp-5);font-size:15px}
+.nav .btn{height:44px;padding:0 var(--sp-5);border-radius:8px;font-size:15px}
+.logo .logo-w{display:none} /* цагаан лого: зөвхөн утасны hero дээр */
 .burger{display:none;width:44px;height:44px;border-radius:var(--r-s);background:var(--tint);font-size:22px;place-items:center}
 
-/* ---------- HERO: v1 шиг, том үг машины хоёр талд ---------- */
-.hero{--vm-fs:clamp(6px,min(1.32svh,1.15vw),14px);--vm:calc(32 * var(--vm-fs));position:relative;display:grid;grid-template-rows:1fr auto;height:100vh;height:100svh;min-height:620px;overflow:hidden;color:#fff;background:#fff}
-.story-bg{position:absolute;inset:0;background:radial-gradient(60% 45% at 50% 62%,rgba(167,120,214,.45),transparent 70%),linear-gradient(180deg,var(--deep) 0%,var(--brand) 58%,var(--lav) 100%)}
-.story-bg::before{content:"";position:absolute;left:50%;top:46%;width:min(80vw,980px);aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(closest-side,rgba(255,255,255,.3),transparent);pointer-events:none}
-.hero-in{position:relative;display:grid;grid-template-rows:1fr auto;padding:var(--nav-h) var(--gut) var(--sp-6)}
-.hero-stage{align-self:center;display:grid;grid-template-columns:1fr calc(var(--vm) * 1.2) 1fr;align-items:center}
-.hero-big{display:contents;font-family:"Unbounded",var(--display);font-weight:700;letter-spacing:-.045em;line-height:.85}
-.hb-l,.hb-r{font-size:clamp(34px,min(7.5vw,calc((100vw - 2 * var(--gut) - 1.2 * var(--vm)) / 9.8)),150px)}
-.hb-l{grid-column:1;grid-row:1;display:grid;text-align:right}
-.hb-r{grid-column:3;grid-row:1}
-.hero-vm{grid-column:2;grid-row:1;position:relative;isolation:isolate;justify-self:center;width:min(calc(var(--vm) * 1.12),380px)}
-.hero-vm img{display:block;width:100%;height:auto;-webkit-mask-image:linear-gradient(180deg,#000 92%,transparent 98%);mask-image:linear-gradient(180deg,#000 92%,transparent 98%)}
-.hero-vm::after{content:"";position:absolute;left:14%;right:14%;bottom:-1%;height:5%;border-radius:50%;background:radial-gradient(closest-side,rgba(40,13,56,.35),transparent);filter:blur(5px);z-index:-1}
-.hero-cta{display:flex;flex-wrap:wrap;justify-content:center;gap:var(--sp-3) var(--sp-4)}
+/* ---------- HERO (PSD) ---------- */
+.hero{position:relative;overflow:hidden;color:#fff;background:linear-gradient(53deg,#CA75F5 0%,#8F3DDD 50%,#6616CD 100%)} /* PSD-ийн өнцөг: өнгө голдуу зүүнээс баруун тийш уусна */
+.hero-in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:var(--sp-6);min-height:max(560px,calc(100svh - var(--pays-h)));padding-top:calc(var(--nav-h) + var(--sp-7));padding-bottom:var(--sp-6)}
+.hero-h1{font-family:"Anybody",var(--display);font-stretch:150%;font-size:clamp(28px,4.1vw,59px);line-height:.93;letter-spacing:0;text-transform:uppercase;font-weight:400}
+.hero-h1 b{display:block;font-weight:900}
+.hero-h1 span:not(.vh){display:block}
+.hero-tag{display:grid;gap:2px;margin-top:var(--sp-3);font-family:"Montserrat",var(--sans);font-style:italic;line-height:1.05}
+.hero-tag em{font-size:clamp(20px,2.2vw,32px);font-weight:300}
+.hero-tag b{font-size:clamp(20px,2.2vw,32px);font-weight:700;color:#FED417}
+.hero-vm{position:relative;justify-self:center;width:min(100%,432px)}
+.hero-vm img{display:block;width:100%;height:auto}
+@supports (animation-timeline:view()) {
+  .hero-vm img,.hero-copy{animation:heroPar linear both;animation-timeline:view(block);animation-range:exit 0% exit 100%}
+  .hero-copy{animation-name:heroParSlow}
+  @keyframes heroPar{to{transform:translateY(90px) scale(1.04)}}
+  @keyframes heroParSlow{to{transform:translateY(40px);opacity:.4}}
+}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 
-/* ---------- Magic Store гэж юу вэ ---------- */
-
-/* ---------- Magic Store гэж юу вэ: v1 шиг, машин буланд ---------- */
-.layer{position:absolute;inset:0;z-index:3;display:grid;align-items:center;padding-top:var(--nav-h);color:var(--ink)}
-.layer>.wrap{width:100%}
-.js .layer{visibility:hidden;opacity:0}
-#what{background:#fff;overflow:hidden}
-#why{background:#fff}
-/* GSAP байхгүй эсвэл хөдөлгөөн хасах үед: давхаргууд дараалан босоо байрлана */
-.nomo .story{height:auto;min-height:0}
-.nomo .hero-in{min-height:100svh}
-.nomo .layer{position:relative;inset:auto;visibility:visible;opacity:1;padding:var(--sec) 0}
-.nomo #what{min-height:clamp(440px,50vw,620px)}
-.nomo .why-list{gap:var(--sp-3);min-height:0}
-.nomo .why-list li{grid-area:auto;opacity:1;transform:none}
-.nomo .why-rail{display:none}
-.what-copy{position:relative;z-index:1;display:grid;gap:var(--sp-4);max-width:min(480px,56%)}
-.what-copy .h2{text-align:left}
-.what-copy p{font-size:clamp(17px,1.8vw,22px);line-height:1.5;color:var(--ink-2);max-width:26ch}
-.what-vm{position:absolute;right:0;bottom:0;height:min(100%,640px);width:auto;max-width:58%;object-fit:contain;object-position:right bottom;pointer-events:none;filter:hue-rotate(-14deg) saturate(.92);clip-path:polygon(26% 0,100% 0,100% 100%,0 100%,0 12%,26% 12%)}
-
-/* ---------- Яагаад Magic Store вэ: v1 шиг ---------- */
-.why{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1fr);gap:clamp(24px,6vw,96px);align-items:center}
-.why-art{position:relative;justify-self:center;width:100%;max-width:440px;aspect-ratio:4/5;max-height:min(66svh,520px)}
-.why-art img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;transform:scale(.96);transition:opacity .6s var(--ease),transform .8s var(--ease)}
-.why-art img.on{opacity:1;transform:none}
-.why-copy{display:grid;gap:var(--sp-4);max-width:560px}
-.why-h{font-size:18px;font-weight:700;color:var(--ink-2)}
-.why-list{display:grid;min-height:clamp(120px,22svh,200px)}
-.why-list li{grid-area:1/1;align-self:center;font-size:clamp(28px,3.8vw,56px);font-weight:700;line-height:1.08;letter-spacing:-.035em;text-wrap:balance;opacity:0;transform:translateY(24px);transition:opacity .5s var(--ease),transform .7s var(--ease)}
-.why-list li.on{opacity:1;transform:none}
-.why-rail{display:flex;gap:6px}
-.why-rail button{width:32px;height:8px;border-radius:8px;background:rgba(40,13,56,.18);transition:background .4s;position:relative}
-.why-rail button::after{content:"";position:absolute;inset:-12px -2px}
-.why-rail button.on{background:var(--brand)}
-
 /* ---------- VMS ---------- */
-.vms-shot{max-width:1000px;margin:var(--sp-5) auto 0}
-.vms-shot img{display:block;width:100%;height:auto}
-.vms-marq{display:flex;overflow:hidden;margin-top:var(--sp-5);-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+/* PSD (1440px): самбар 1360px өргөн; өндөр нь нэг дэлгэцэнд багтана (зургийн өндрийг svh-аар хязгаарлана) */
+.vms-wide{width:100%;position:relative} /* самбар дэлгэцийн бүтэн өргөн (ирмэгээс ирмэг) */
+/* самбарын доод нил туяаг доош нь үргэлжлүүлж уусгана — доод ирмэг дээр хурц зааг гарахгүй */
+.vms-wide::after{content:"";position:absolute;left:0;right:0;top:100%;height:clamp(120px,14vw,200px);pointer-events:none;background:radial-gradient(38% 100% at 14% 0,#CDA5F1,rgba(205,165,241,0)),radial-gradient(38% 100% at 86% 0,#CDA5F1,rgba(205,165,241,0)),radial-gradient(60% 100% at 50% 0,#F0E3FC,rgba(240,227,252,0))}
+#vms>.wrap{position:relative;z-index:1}
+#vms{background:linear-gradient(#FAFAFB calc(100% - 260px),#fff)} /* дээр нь лого (qpay...) мөртэй нэг өнгө, доор нь Хамтран ажиллахын цагаан руу зааггүй уусна */
+/* --ring: зургийн ард байх нимгэн нил цагираг */
+.vms-panel{--ring:min(30vw,430px);overflow:hidden;padding:var(--sp-6) clamp(16px,4vw,56px) 0;text-align:center;background:
+  radial-gradient(circle at 50% 100%,transparent calc(var(--ring) - 1px),rgba(115,7,225,.16) var(--ring),transparent calc(var(--ring) + 1.5px)),
+  radial-gradient(circle at 50% 100%,transparent calc(var(--ring)*1.36 - 1px),rgba(115,7,225,.1) calc(var(--ring)*1.36),transparent calc(var(--ring)*1.36 + 1.5px)),
+  radial-gradient(38% 62% at 14% 100%,#CDA5F1 0%,rgba(205,165,241,0) 100%),
+  radial-gradient(38% 62% at 86% 100%,#CDA5F1 0%,rgba(205,165,241,0) 100%),
+  radial-gradient(60% 60% at 50% 100%,#F0E3FC 0%,rgba(240,227,252,0) 100%),
+  #FAFAFB}
+/* зураг тунгалаг биш (цагаан дэвсгэртэй) тул multiply хэрэгтэй; ард нь хүчтэй нил байвал зургийг будна → хүчтэй туяа зөвхөн буланд */
+.vms-h{font-size:clamp(30px,3.8vw,54px);font-weight:400;letter-spacing:-.02em}
+.vms-name{display:inline-flex;align-items:center;gap:var(--sp-4);margin-top:var(--sp-5);text-align:left;font-family:var(--display);font-size:clamp(24px,2.85vw,41px);font-weight:700;line-height:.98;color:#710BBA}
+.vms-ico{flex:none;width:clamp(76px,9vw,128px);height:auto;color:var(--deep)}
+.vms-sub{margin:var(--sp-4) auto 0;font-size:clamp(17px,1.95vw,28px);line-height:1.45;color:#030303}
+.vms-shot{max-width:980px;margin:var(--sp-4) auto 0}
+.vms-shot img{display:block;width:auto;max-width:100%;height:auto;max-height:calc(21svh / var(--z,1));margin:0 auto;mix-blend-mode:multiply;-webkit-mask-image:linear-gradient(90deg,transparent,#000 11%,#000 89%,transparent),linear-gradient(transparent,#000 6%);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent,#000 11%,#000 89%,transparent),linear-gradient(transparent,#000 6%);mask-composite:intersect}
+.pays{display:flex;align-items:center;height:var(--pays-h);background:#FAFAFB}
+.pay-marq{display:flex;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.pay-track{flex:none;display:flex;align-items:center;gap:clamp(32px,5vw,72px);padding-right:clamp(32px,5vw,72px);animation:marq 36s linear infinite}
+.pay-marq:hover .pay-track{animation-play-state:paused}
+.pay-track img{display:block;height:clamp(44px,5vw,64px);width:auto}
+.vms-marq{display:flex;overflow:hidden;margin-top:clamp(32px,3.9vw,56px);-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
 .vms-track{flex:none;display:flex;gap:var(--sp-3);padding-right:var(--sp-3);animation:marq 40s linear infinite}
 .vms-marq:hover .vms-track,.vms-marq:focus-within .vms-track{animation-play-state:paused}
-.vms-track li{display:inline-flex;align-items:center;gap:var(--sp-2);white-space:nowrap;height:44px;padding:0 var(--sp-4) 0 var(--sp-3);border-radius:var(--pill);background:var(--tint);font-weight:600;font-size:15px}
-.vms-track i{font-size:19px;color:var(--logo)}
+.vms-track li{display:inline-flex;align-items:center;gap:var(--sp-2);white-space:nowrap;height:38px;padding:0 var(--sp-4) 0 var(--sp-3);border-radius:var(--pill);background:#EFE6FA;font-weight:500;font-size:14px}
+.vms-track i{font-size:17px;color:var(--ink-2)}
 @keyframes marq{to{transform:translateX(-100%)}}
-.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--sp-5);margin-top:var(--sp-6);padding-top:var(--sp-6);border-top:1px solid var(--line);text-align:center}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--sp-5);margin-top:var(--sp-4);padding-top:var(--sp-4);border-top:1px solid var(--line);text-align:center}
 .kpis div{display:grid;gap:var(--sp-1)}
 .kpis dd{order:-1;font-family:var(--display);font-weight:700;font-size:clamp(26px,3.4vw,44px);line-height:1.1;letter-spacing:-.04em;color:var(--logo);font-variant-numeric:tabular-nums}
-.kpis dt{font-size:15px;color:var(--ink-2)}
+.kpis dt{font-size:14px;color:var(--ink-2)}
 
 /* ---------- БҮТЭЭГДЭХҮҮН: нэг эгнээ carousel ---------- */
-.mc-bar{display:flex;margin-top:var(--sp-5);border-bottom:1px solid var(--line)}
-.mc-cats{flex:1;min-width:0;display:flex;gap:var(--sp-5);overflow-x:auto;scrollbar-width:none}
-.mc-cats::-webkit-scrollbar,.mc-track::-webkit-scrollbar{display:none}
-.mc-cats button{flex:none;height:48px;font-size:16px;font-weight:700;color:var(--ink-2);box-shadow:inset 0 -3px 0 transparent;transition:color .25s,box-shadow .25s}
-.mc-cats button:hover{color:var(--ink)}
-.mc-cats button[aria-pressed=true]{color:var(--ink);box-shadow:inset 0 -3px 0 var(--accent)}
 .mc-split{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.3fr);gap:var(--sp-6);margin-top:var(--sp-5);align-items:start}
-.mc-list{position:relative;display:grid;gap:var(--sp-2);max-height:min(560px,70svh);overflow-y:auto;overscroll-behavior:contain;padding:2px var(--sp-2) 2px 2px;scrollbar-width:thin}
+/* бүх машины тайлбар нэг нүдэнд давхар — хайрцаг хамгийн өндөр машиных шиг тогтмол, сонголт солиход үсрэхгүй */
+.mc-pane{grid-area:1/1;display:grid;gap:var(--sp-3);align-content:start;visibility:hidden;opacity:0;transition:opacity .3s}
+.mc-pane.on{visibility:visible;opacity:1}
+.mc-list{position:relative;display:grid;gap:var(--sp-2);max-height:calc(46svh / var(--z,1));overflow-y:auto;overscroll-behavior:contain;padding:2px var(--sp-2) 2px 2px;scrollbar-width:thin}
 .mc-item{display:grid;grid-template-columns:64px minmax(0,1fr);gap:var(--sp-3);align-items:center;padding:var(--sp-2) var(--sp-3);border-radius:var(--r-m);text-align:left;transition:background .25s,box-shadow .25s}
 .mc-item:hover{background:var(--lav)}
 .mc-item[aria-selected=true]{background:var(--lav);box-shadow:inset 0 0 0 2px var(--brand)}
 .mc-item img{display:block;width:64px;height:80px;object-fit:contain}
 .mc-item b{display:block;font-size:16px;font-weight:700;line-height:1.25}
 .mc-item small{display:block;font-size:14px;line-height:1.3;color:var(--ink-2)}
-.mc-detail{display:grid;gap:var(--sp-4);align-content:start;min-height:360px;padding-left:var(--sp-6);border-left:1px solid var(--line)}
+.mc-detail{display:grid;align-content:start;min-height:0;padding-left:var(--sp-6);border-left:1px solid var(--line)}
 .mc-detail-top{display:grid;grid-template-columns:minmax(0,200px) minmax(0,1fr);gap:var(--sp-5);align-items:center}
-.mc-detail-top img{display:block;width:100%;max-height:300px;object-fit:contain}
+.mc-detail-top img{display:block;width:100%;max-height:calc(25svh / var(--z,1));object-fit:contain}
 .mc-detail h3{font-size:clamp(24px,2.6vw,34px);font-weight:700;line-height:1.1;letter-spacing:-.03em}
+.mc-price{display:flex;flex-wrap:wrap;gap:var(--sp-2) var(--sp-5);margin-top:var(--sp-3)}
+.mc-price div{display:grid}
+.mc-price small{font-size:13px;color:var(--ink-2)}
+.mc-price b{font-size:clamp(20px,2.2vw,26px);font-weight:700;letter-spacing:-.02em;color:var(--brand);font-variant-numeric:tabular-nums}
+.mc-ask{display:inline-block;margin-top:var(--sp-3);font-weight:600;color:var(--brand);text-decoration:underline;text-underline-offset:4px}
+.mc-item .mc-lp{margin-top:2px;font-weight:700;color:var(--brand)}
 .mc-kind{margin-top:var(--sp-2);color:var(--ink-2)}
 .mc-ico,.mc-heat{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-3) var(--sp-5)}
 .mc-ico img,.mc-heat img{display:block;height:34px;width:auto}
@@ -189,25 +187,62 @@ img{max-width:100%}
 .mc-specs dt{color:var(--ink-2)}
 .mc-specs dd{font-weight:700}
 .mc-note{font-size:13px;line-height:1.55;color:var(--ink-2)}
+.mc-cta{display:none}
 
 
 /* ---------- ХАМТРАХ ---------- */
-.pt{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--sp-4);margin-top:var(--sp-6)}
-.pt-place{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:var(--sp-6);align-items:center;padding:var(--sp-5) var(--sp-6);border-radius:var(--r-l);background:var(--tint);overflow:hidden}
-.pt-place h3{font-size:clamp(24px,3vw,40px);font-weight:700;line-height:1.1;letter-spacing:-.03em}
-.pt-place p{margin-top:var(--sp-3);font-size:clamp(16px,1.5vw,20px);color:var(--ink-2);max-width:28ch}
-.pt-place img{display:block;width:100%;height:auto;max-height:320px;object-fit:contain;mix-blend-mode:multiply}
-.pt-card{display:grid;gap:var(--sp-5);align-content:space-between;min-height:200px;padding:var(--sp-5);border-radius:var(--r-l);background:var(--tint);text-decoration:none;transition:background .3s,transform .3s var(--ease)}
+.pt{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--sp-4);margin-top:var(--sp-5)}
+.pt-place{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:var(--sp-6);align-items:center;padding:var(--sp-4) clamp(24px,3.4vw,48px);border-radius:var(--r-l);background:var(--tint);overflow:hidden}
+.pt-place h3{font-size:clamp(24px,3vw,44px);font-weight:700;line-height:1.1;letter-spacing:-.03em}
+.pt-place p{margin-top:var(--sp-3);font-size:clamp(16px,1.5vw,21px);color:var(--ink-2);max-width:28ch}
+.pt-place img{display:block;width:100%;height:auto;max-height:calc(27svh / var(--z,1));object-fit:contain;mix-blend-mode:multiply}
+.pt-card{display:grid;gap:var(--sp-5);align-content:space-between;min-height:calc(16svh / var(--z,1));padding:var(--sp-4) var(--sp-5);border-radius:var(--r-l);background:var(--tint);text-decoration:none;transition:background .3s,transform .3s var(--ease)}
+.pt-card{width:100%;text-align:left;font:inherit;color:inherit;cursor:pointer}
+.pt-card[aria-expanded=true]{background:#fff;box-shadow:inset 0 0 0 2px var(--accent)}
+.pt-card[aria-expanded=true] b i{transform:rotate(90deg)}
+/* Түрээсийн / Худалдан авах нөхцөл: дэлгэцийн голд гарч ирэх popover (native dialog) */
+.pt-pop{margin:auto;width:min(1040px,calc(100vw - 32px));max-height:min(86svh,820px);padding:clamp(24px,4vw,48px);border:0;border-radius:var(--r-l);background:#fff;color:var(--ink);box-shadow:0 40px 100px -30px rgba(40,13,56,.55);overflow:auto;overscroll-behavior:contain}
+.pt-pop::backdrop{background:rgba(40,13,56,.45);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.pt-pop[open]{animation:popIn .45s var(--ease) both}
+.pt-pop[open]::backdrop{animation:popFade .3s ease both}
+@keyframes popIn{from{opacity:0;transform:translateY(28px) scale(.96)}}
+@keyframes popFade{from{opacity:0}}
+.pt-x{position:sticky;top:0;z-index:1;float:right;margin:calc(-1 * var(--sp-2)) calc(-1 * var(--sp-2)) 0 var(--sp-3);width:44px;height:44px;border-radius:50%;background:var(--tint);display:grid;place-items:center;font-size:20px;transition:background .2s}
+.pt-x:hover{background:#E9D8FB}
+html:has(.pt-pop[open]){overflow:hidden}
+.terms h3{font-size:clamp(24px,3vw,36px);font-weight:700;line-height:1.1;letter-spacing:-.03em}
+.terms-price{width:100%;border-collapse:collapse}
+.terms-price th,.terms-price td{padding:var(--sp-3) 0;border-top:1px solid var(--line);font-size:15px;text-align:left}
+.terms-price td{font-weight:700;text-align:right;font-variant-numeric:tabular-nums}
+.terms-lede{margin-top:var(--sp-2);max-width:62ch;font-size:16px;line-height:1.55;color:var(--ink-2)}
+.terms-foot{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-3) var(--sp-5);margin-top:var(--sp-6);padding-top:var(--sp-5);border-top:1px solid var(--line)}
+.terms-switch{font-weight:600;color:var(--brand);text-decoration:underline;text-underline-offset:4px}
+/* Нөхцөл: алхам алхмаар (timeline) + давуу талын картууд */
+.terms-sub{margin-top:var(--sp-6);font-size:15px;font-weight:700;color:var(--brand)}
+.terms-steps{counter-reset:st;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--sp-5);margin-top:var(--sp-4);list-style:none}
+.terms-steps li{counter-increment:st;position:relative;display:grid;align-content:start;gap:var(--sp-2);animation:stepIn .5s var(--ease) both;animation-delay:calc(var(--i,0) * 90ms + 150ms)}
+.terms-steps li::before{content:counter(st);position:relative;z-index:1;width:40px;height:40px;border-radius:50%;background:var(--brand);color:#fff;display:grid;place-items:center;font-weight:700;font-size:17px;box-shadow:0 0 0 6px #fff}
+.terms-steps li:not(:last-child)::after{content:"";position:absolute;top:20px;left:40px;right:calc(-1 * var(--sp-5));height:2px;background:linear-gradient(90deg,var(--brand),#E2CFF7)} /* алхмуудыг холбох шугам */
+.terms-steps b{margin-top:var(--sp-2);font-size:17px;line-height:1.25;letter-spacing:-.01em}
+.terms-steps p{font-size:14.5px;line-height:1.5;color:var(--ink-2)}
+@keyframes stepIn{from{opacity:0;transform:translateY(14px)}}
+.terms-benefits{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--sp-3);margin-top:var(--sp-4);list-style:none}
+.terms-benefits li{display:grid;align-content:start;gap:var(--sp-2);padding:var(--sp-5);border-radius:var(--r-m);background:var(--tint)}
+.terms-benefits i{width:44px;height:44px;border-radius:var(--r-s);background:#fff;color:var(--brand);display:grid;place-items:center;font-size:22px}
+.terms-benefits b{margin-top:var(--sp-1);font-size:16px;line-height:1.3}
+.terms-benefits p{font-size:14.5px;line-height:1.5;color:var(--ink-2)}
 .pt-card:hover{background:#fff;box-shadow:inset 0 0 0 2px var(--accent);transform:translateY(-3px)}
-.pt-card>i{width:52px;height:52px;border-radius:var(--r-m);background:#fff;color:var(--logo);display:grid;place-items:center;font-size:26px}
-.pt-card b{display:flex;align-items:center;justify-content:space-between;gap:var(--sp-3);font-size:clamp(18px,1.8vw,22px);font-weight:700;line-height:1.2;letter-spacing:-.02em}
-.pt-card b i{flex:none;width:36px;height:36px;border-radius:50%;background:var(--accent);color:#fff;display:grid;place-items:center;font-size:16px}
+.pt-card>i{width:56px;height:56px;border-radius:var(--r-m);background:#fff;color:var(--logo);display:grid;place-items:center;font-size:28px}
+.pt-card b{display:flex;align-items:center;justify-content:space-between;gap:var(--sp-3);font-size:clamp(18px,1.8vw,24px);font-weight:700;line-height:1.2;letter-spacing:-.02em}
+.pt-card b i{flex:none;width:38px;height:38px;border-radius:50%;background:var(--accent);color:#fff;display:grid;place-items:center;font-size:16px}
 
 /* ---------- FAQ ---------- */
-.faq{max-width:760px;margin:0 auto}
-.faq-list{margin-top:var(--sp-6);border-top:1px solid var(--line)}
+.faq{max-width:900px;margin:0 auto;padding:clamp(20px,3svh,32px) clamp(20px,6vw,72px);border-radius:var(--r-l);background:var(--lav)}
+.faq-sub{margin-top:var(--sp-3);text-align:center;color:var(--ink-2)}
+.faq-sub a{font-weight:700;color:var(--brand);text-decoration:underline;text-underline-offset:4px}
+.faq-list{margin-top:var(--sp-4);border-top:1px solid var(--line)}
 .qa{border-bottom:1px solid var(--line)}
-.qa button{width:100%;display:flex;align-items:center;justify-content:space-between;gap:var(--sp-4);padding:var(--sp-4) 0;text-align:left;font-weight:700;font-size:clamp(16px,1.5vw,18px);line-height:1.4}
+.qa button{width:100%;display:flex;align-items:center;justify-content:space-between;gap:var(--sp-4);padding:clamp(8px,1.4svh,12px) 0;text-align:left;font-weight:700;font-size:clamp(16px,1.5vw,18px);line-height:1.4}
 .qa button:hover{color:var(--logo)}
 .qa .pm{flex:none;font-size:18px;color:var(--logo);transition:transform .4s var(--ease)}
 .qa.open .pm{transform:rotate(45deg)}
@@ -218,21 +253,31 @@ img{max-width:100%}
 .faq-more{display:none;margin:var(--sp-5) auto 0}
 
 /* ---------- ЗАХИАЛГА: v1-ийн маягт ---------- */
-.order-grid{max-width:680px;margin:0 auto;display:grid;gap:clamp(20px,3vw,32px)}
+.order-grid{max-width:1060px;margin:0 auto;display:grid;gap:clamp(20px,3vw,32px)}
 .order-copy{display:grid;gap:18px;justify-items:start}
-.form-card{background:#fff;border-radius:28px;padding:clamp(22px,3.4vw,40px);box-shadow:inset 0 0 0 1px var(--line),0 40px 80px -50px rgba(40,13,56,.4)}
-.field{display:grid;gap:9px;margin-bottom:20px}
+/* desktop: маягтын талбарууд 3 баганаар хажуу тийш */
+@media (min-width:901px){
+  #orderForm{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:16px}
+  #orderForm .row2{display:contents}
+  #orderForm [data-f="dir"],#orderForm [data-f="model"],#orderForm .send,#orderForm .form-error,#orderForm .form-note{grid-column:1/-1}
+  #orderForm [data-f="name"]{order:1}#orderForm [data-f="phone"]{order:2}#orderForm .field:has(.seg){order:3}
+  #orderForm [data-f="loc"]{order:4}#orderForm [data-f="dist"]{order:5}#orderForm .field:has(#addr){order:6}
+  #orderForm .field:has(textarea){order:7;grid-column:span 2}#orderForm [data-f="captcha"]{order:8}
+  #orderForm .send{order:9}#orderForm .form-error{order:10}#orderForm .form-note{order:11}
+}
+.form-card{background:#fff;border-radius:28px;padding:clamp(18px,3svh,32px) clamp(18px,3vw,36px);box-shadow:inset 0 0 0 1px var(--line),0 40px 80px -50px rgba(40,13,56,.4)}
+.field{display:grid;gap:7px;margin-bottom:clamp(10px,1.8svh,18px)}
 .field>.lbl{font-weight:700;font-size:15.5px}
 .lbl .opt{margin-left:6px;font-weight:500;font-size:13.5px;color:var(--ink-2)}
-.big{width:100%;height:60px;border-radius:16px;border:1.5px solid transparent;background:var(--lav);padding:0 22px;font-size:16px;color:var(--ink);transition:border-color .35s,box-shadow .35s,background .35s;appearance:none;-webkit-appearance:none}
+.big{width:100%;height:clamp(40px,5.6svh,56px);border-radius:16px;border:1.5px solid transparent;background:var(--lav);padding:0 22px;font-size:16px;color:var(--ink);transition:border-color .35s,box-shadow .35s,background .35s;appearance:none;-webkit-appearance:none}
 .big::placeholder{color:rgba(40,13,56,.62)}
 .big:focus{outline:none;border-color:var(--purple);background:#fff;box-shadow:0 0 0 4px rgba(115,7,225,.12)}
-textarea.big{height:auto;min-height:92px;padding:16px 22px;resize:vertical;line-height:1.5}
+textarea.big{height:auto;min-height:64px;padding:16px 22px;resize:vertical;line-height:1.5}
 .sel-wrap{position:relative}
 .sel-wrap .chev{position:absolute;right:16px;top:50%;transform:translateY(-50%);width:32px;height:32px;border-radius:50%;background:var(--deep);color:#fff;display:grid;place-items:center;font-size:14px;pointer-events:none}
 .row2{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start} /* алдааны мөр нэг талд гарахад хөрш талбар доош гулсахгүй */
 /* чиглэл: нэг товшилтоор сонгох 3 карт */
-.chips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.chips{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
 .chip{position:relative}
 .chip input,.seg input{position:absolute;opacity:0;pointer-events:none}
 .chip label{display:grid;justify-items:start;gap:10px;padding:16px;border-radius:16px;background:var(--lav);font-weight:700;font-size:15.5px;line-height:1.2;cursor:pointer;transition:box-shadow .3s,background .3s,transform .2s}
@@ -249,21 +294,6 @@ textarea.big{height:auto;min-height:92px;padding:16px 22px;resize:vertical;line-
 .pre-wrap{position:relative}
 .pre-wrap .pre{position:absolute;left:20px;top:50%;transform:translateY(-50%);font-weight:600;color:var(--ink-2);pointer-events:none}
 .pre-wrap .big{padding-left:70px}
-.q-top{display:flex;align-items:center;min-height:28px;margin-bottom:var(--sp-2)}
-.q-back{display:inline-flex;align-items:center;gap:6px;font-weight:700;font-size:15px;color:var(--ink-2)}
-.q-back:hover{color:var(--brand)}
-.q-back[hidden]{display:none}
-.q-count{margin-left:auto;font-size:14px;font-weight:700;color:var(--ink-2)}
-.q-bar{height:6px;margin-bottom:var(--sp-5);border-radius:6px;background:var(--lav);overflow:hidden}
-.q-bar i{display:block;width:20%;height:100%;border-radius:6px;background:var(--brand);transition:width .4s var(--ease)}
-.qstep{animation:qin .45s var(--ease) both}
-.qstep[hidden]{display:none}
-@keyframes qin{from{opacity:0;transform:translateX(16px)}}
-.q-title{display:block;margin-bottom:var(--sp-4);font-size:clamp(22px,3vw,30px);font-weight:700;line-height:1.2;letter-spacing:-.02em}
-.q-title small{margin-left:6px;font-size:15px;font-weight:500;letter-spacing:0;color:var(--ink-2)}
-.q-next{display:inline-flex;align-items:center;gap:10px;height:56px;margin-top:var(--sp-2);padding:0 var(--sp-6);border-radius:16px;background:var(--brand);color:#fff;font-weight:700;font-size:16px;transition:background .3s,transform .2s}
-.q-next:hover{background:var(--deep)}
-.q-next:active{transform:scale(.98)}
 .err{display:none;font-size:13.5px;font-weight:700;color:var(--err)}
 .field.invalid .err{display:block}
 .field.invalid .big{box-shadow:inset 0 0 0 1.5px var(--err)}
@@ -281,54 +311,84 @@ textarea.big{height:auto;min-height:92px;padding:16px 22px;resize:vertical;line-
 .ok-box p{margin-top:8px;color:var(--ink-2)}
 
 /* ---------- FOOTER ---------- */
-.footer{background:var(--foot);color:#fff}
-.ft-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--sp-5) var(--sp-7);padding:var(--sp-7) 0 var(--sp-5)}
-.ft-brand{display:flex;align-items:center;gap:var(--sp-5)}
+.footer{background:var(--foot);color:#fff} /* булангүй, дэлгэцийн бүтэн өргөн */
+.ft-top{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:var(--sp-7);padding:clamp(40px,5vw,72px) 0 var(--sp-6)}
+.ft-brand{display:grid;gap:var(--sp-5);justify-items:start;align-content:start}
 .ft-social{display:flex;gap:var(--sp-2)}
 .ft-social a{width:44px;height:44px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(255,255,255,.35);display:grid;place-items:center;font-size:19px;text-decoration:none;transition:background .3s,color .3s}
 .ft-social a:hover{background:#fff;color:var(--foot)}
-.ft-links{display:flex;flex-wrap:wrap;gap:var(--sp-2) var(--sp-5)}
+.ft-links{display:grid;gap:var(--sp-3)}
+.links-cta{display:none} /* зөвхөн утасны цэсэнд */
 .ft-links a,.ft-contact a{text-decoration:none;font-size:16px}
 .ft-links a:hover,.ft-contact a:hover{text-decoration:underline}
-.ft-contact{display:flex;flex-wrap:wrap;gap:var(--sp-2) var(--sp-5)}
+.ft-contact{display:grid;gap:var(--sp-3)}
 .ft-contact a{display:inline-flex;align-items:center;gap:var(--sp-3);font-weight:700;font-size:17px}
 .ft-contact i{font-size:20px}
 .ft-bottom{border-top:1px solid rgba(255,255,255,.2);padding:var(--sp-5) 0;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:var(--sp-3);font-size:14px;color:rgba(255,255,255,.82)}
 .to-top{display:inline-flex;align-items:center;gap:var(--sp-2);font-weight:600;text-decoration:none}
 .to-top:hover{text-decoration:underline}
+.fab-top{display:none} /* зөвхөн утсан дээр */
 
 /* ---------- RESPONSIVE ---------- */
+@media (min-width:901px) and (prefers-reduced-motion:no-preference){
+  html{scroll-snap-type:y mandatory;scroll-padding-top:0} /* хэсгүүд nav-ын зайг өөрсдийн padding-аар авдаг; давхар 72px байвал доод хэсэг нь дэлгэцнээс гардаг байсан */
+  .hero,.vms-snap,#partner,#products,#faq,#contact,.footer{scroll-snap-align:start;scroll-snap-stop:always}
+  /* Программ хангамж: toki шиг үл үзэгдэх 2 зогсолт (самбар, тоонууд) — дэлгэцтэй яг ижил өндөр тул хөтөч дунд нь зогсохгүй */
+  .vms-snap{position:absolute;left:0;width:1px;height:calc(100svh / var(--z));pointer-events:none}
+  .vms-snap.a{top:0} .vms-snap.b{bottom:0}
+  #vms{position:relative}
+  :root{--z:1}
+  #vms,#partner,#products,#faq,#contact{zoom:var(--z);min-height:calc(100svh / var(--z));display:grid;align-content:center;padding-top:calc((var(--nav-b) + 24px) / var(--z));padding-bottom:calc(40px / var(--z))}
+  .rule>.wrap{padding-top:0;border-top:0} /* бүтэн дэлгэцийн хэсэгт тусгаарлагч зураас хэрэггүй, агуулгыг доош түлхдэг байсан */
+  /* Программ хангамж: самбар өөрөө nav-аас доош бүтэн нэг дэлгэц; зураг үлдсэн зайг дүүргэнэ, chips/тоо дараа нь гүйлгэж харагдана */
+  .vms-panel{display:flex;flex-direction:column;align-items:center;height:calc((100svh - var(--nav-b) - 48px) / var(--z))}
+  .vms-shot{flex:1 1 0;min-height:0;width:100%;max-width:none;display:flex;justify-content:center;align-items:flex-end}
+  .vms-shot img{height:100%;max-height:none;width:auto;max-width:100%;object-fit:contain;object-position:50% 100%}
+}
+/* намхан дэлгэц: хэсгийг багасгаж нэг дэлгэцэнд багтаана; .76-аас доош бол бичиг хэт жижгэрэх тул дотор нь гүйлгэнэ */
+@media (min-width:901px) and (max-height:860px) and (prefers-reduced-motion:no-preference){:root{--z:.9}}
+@media (min-width:901px) and (max-height:800px) and (prefers-reduced-motion:no-preference){:root{--z:.84}}
+@media (min-width:901px) and (max-height:740px) and (prefers-reduced-motion:no-preference){:root{--z:.78}}
+@media (min-width:901px) and (max-height:680px) and (prefers-reduced-motion:no-preference){:root{--z:.76}}
 @media (max-width:1080px){
   .links a{padding:var(--sp-2) var(--sp-3)}
 }
 @media (max-width:900px){
+  .hero-in{grid-template-columns:1fr;min-height:0;gap:var(--sp-5);padding-bottom:var(--sp-6)}
+  .hero-vm{width:min(78%,340px)}
+  .ft-top{grid-template-columns:1fr;gap:var(--sp-5)}
   .mc-split{grid-template-columns:1fr}
-  .mc-list{grid-auto-flow:column;grid-auto-columns:minmax(210px,72%);max-height:none;overflow-x:auto;overflow-y:hidden;padding:2px 2px var(--sp-2)}
-  .mc-detail{min-height:0;padding-left:0;border-left:0;padding-top:var(--sp-5);border-top:1px solid var(--line)}
-  .mc-detail-top{grid-template-columns:110px minmax(0,1fr)}
-  .what-copy{max-width:100%}
-  #what{align-items:start}
-  #what .what-in{padding-top:var(--sp-6)}
-  .what-vm{height:clamp(220px,62vw,340px);max-width:70%}
-  .why{grid-template-columns:1fr;gap:var(--sp-5)}
-  .why-art{aspect-ratio:16/10;max-height:230px}
-  .why-list{min-height:96px}
-  .why-list li{font-size:clamp(26px,7vw,36px)}
+  /* утас: бүх машин нэг мөрөнд жижиг табаар (хажуу тийш гүйлгэхгүй) */
+  .mc-list{grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--sp-2);max-height:none;overflow:visible;padding:2px}
+  .mc-item{grid-template-columns:1fr;justify-items:center;gap:6px;padding:10px 4px;text-align:center;background:var(--lav)}
+  .mc-item[aria-selected=true]{background:#fff}
+  .mc-item img{width:100%;height:64px}
+  .mc-item b{font-size:12px;line-height:1.25}
+  .mc-item small{display:none}
+  .mc-pane:not(.on){display:none} /* утсан дээр жагсаалт дээд талд тул өндөр өөрчлөгдөх нь мэдрэгдэхгүй; хоосон зай үлдээхгүй */
+  .nav.open .links .links-cta{display:block;margin-top:var(--sp-1)}
+  .nav.open .links .links-cta a{background:var(--accent);color:#fff;font-weight:700;text-align:center}
+  /* сонгосон машин: нил картад том зураг, нэр, үнэ, үзүүлэлт, хүсэлтийн товч */
+  .mc-detail{min-height:0;padding:var(--sp-5);border-left:0;border-radius:var(--r-l);background:var(--lav)}
+  .mc-detail-top{grid-template-columns:1fr;justify-items:center;text-align:center;gap:var(--sp-4)}
+  .mc-detail-top img{width:auto;max-width:100%;height:auto;max-height:240px}
+  .mc-price,.mc-ico{justify-content:center}
+  .mc-ico img,.mc-heat img{mix-blend-mode:multiply} /* дүрсний цагаан дэвсгэр нил карт дээр хайрцаг болж харагдахгүй */
+  .mc-cta{display:flex;justify-content:center;margin-top:var(--sp-2)}
   :root{--nav-h:64px}
   .links,.nav .btn{display:none}
   .burger{display:grid;justify-self:end}
   .nav-in{grid-template-columns:1fr auto}
   .nav.open .links{display:flex;flex-direction:column;gap:var(--sp-1);position:absolute;top:var(--nav-h);left:var(--sp-3);right:var(--sp-3);background:#fff;border-radius:var(--r-m);padding:var(--sp-2);box-shadow:0 30px 60px -30px rgba(40,13,56,.45)}
   .nav.open .links a{padding:var(--sp-4);font-size:17px}
-  .hero{--vm:min(52vw,230px)}
-  .hero-in{padding-bottom:var(--sp-6)}
-  .hero-stage{grid-template-columns:1fr;justify-items:center;text-align:center;gap:var(--sp-5);align-self:start;padding-top:var(--sp-5)}
-  .hero-big{display:block;font-size:clamp(40px,13vw,64px);line-height:.95}
-  .hb-l,.hb-r{display:inline;font-size:inherit;text-align:center}
-  .hb-l>span{display:inline}
-  .hb-l>span+span::before{content:" "}
-  .hero-vm{grid-column:1;grid-row:auto}
   .pt{grid-template-columns:1fr}
+  .terms-steps,.terms-benefits{grid-template-columns:1fr}
+  .terms-steps{gap:var(--sp-4)}
+  .terms-steps li{grid-template-columns:40px 1fr;column-gap:var(--sp-4)}
+  .terms-steps li::before{grid-row:span 2}
+  .terms-steps b{margin-top:0;align-self:center}
+  .terms-steps p{grid-column:2}
+  .terms-steps li:not(:last-child)::after{top:40px;bottom:calc(-1 * var(--sp-4));left:19px;right:auto;width:2px;height:auto;background:linear-gradient(var(--brand),#E2CFF7)}
   .pt-place{grid-template-columns:1fr;gap:var(--sp-4);padding:var(--sp-5)}
   .pt-card{min-height:0;grid-template-columns:auto 1fr;align-items:center}
   .kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--sp-5) var(--sp-4)}
@@ -341,7 +401,32 @@ textarea.big{height:auto;min-height:92px;padding:16px 22px;resize:vertical;line-
   .row2--keep .chev{right:6px;width:28px;height:28px}
 }
 @media (max-width:640px){
-  .q-next{width:100%;justify-content:center;height:52px}
+  /* --- утасны дизайн (toki.mn-ийн утасны хувилбарын зарчмаар: бүтэн дэлгэц hero, зүүн тийш тэгшилсэн бичиг, давхарласан карт) --- */
+  :root{--pays-h:84px}
+  .nav:not(.scrolled):not(.open) .nav-in{background:transparent;box-shadow:none}
+  .nav:not(.scrolled):not(.open) .logo-c{display:none}
+  .nav:not(.scrolled):not(.open) .logo-w{display:block}
+  .nav:not(.scrolled):not(.open) .burger{background:rgba(255,255,255,.18);color:#fff}
+  .hero-in{min-height:100svh;grid-template-rows:auto 1fr;justify-items:start;text-align:left;gap:var(--sp-6);padding-top:calc(var(--nav-h) + 48px);padding-bottom:48px}
+  .hero-copy{display:grid;justify-items:start}
+  .hero-h1{font-size:46px}
+  .hero-vm{align-self:center;justify-self:center;width:min(100%,400px)} /* гарчиг дээр, машин доор — үлдсэн зайн голд */
+  #partner .h2,#products .h2,#faq .h2,.faq-sub{text-align:left}
+  .fab-top{position:fixed;right:16px;bottom:16px;z-index:50;width:52px;height:52px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.92);color:var(--ink);font-size:20px;box-shadow:0 12px 30px -12px rgba(40,13,56,.5);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);opacity:0;pointer-events:none;transform:translateY(12px);transition:opacity .3s,transform .3s}
+  .fab-top.show{opacity:1;pointer-events:auto;transform:none}
+  .pay-track{gap:28px;padding-right:28px}
+  .pay-track img{height:34px}
+  .rule>.wrap{border-top:0}
+  #vms{padding-top:0}
+  .vms-panel{padding-top:36px}
+  .kpis{grid-template-columns:1fr;gap:12px;margin-top:var(--sp-5);padding-top:0;border-top:0;text-align:center}
+  .kpis div{gap:4px;padding:18px 22px;border-radius:var(--r-l);background:var(--lav)}
+  .kpis dd{font-size:34px}
+  .kpis dt{font-size:14px}
+  .ft-links{grid-template-columns:1fr 1fr;column-gap:var(--sp-4)}
+  .ft-links{gap:0} .ft-links a{display:block;padding:11px 0}
+  .ft-contact{gap:0} .ft-contact a{padding:10px 0}
+  .to-top{padding:11px 0}
   .form-card{padding:18px 14px;border-radius:24px}
   .field{gap:6px;margin-bottom:12px}
   .field>.lbl{font-size:14.5px}
@@ -349,11 +434,12 @@ textarea.big{height:auto;min-height:92px;padding:16px 22px;resize:vertical;line-
   .big{padding:0 16px}
   textarea.big{min-height:72px;padding:12px 16px}
   .send{height:52px}
-  .chips{gap:8px}
+  .chips{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px} /* утсан дээр 4 сонголт 2×2 */
   .chip label{justify-items:center;text-align:center;gap:6px;padding:12px 4px;font-size:13.5px}
   .chip label i{font-size:22px}
   .vms-track li:nth-child(n+6){display:none}
-  .mc-specs div{grid-template-columns:1fr;gap:1px}
+  .mc-specs div{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:var(--sp-3)}
+  .mc-specs dd{text-align:right}
   .faq-list:not(.all) .qa:nth-child(n+6){display:none}
   .faq-list.all+.faq-more{display:none}
   .faq-more{display:inline-flex}
@@ -361,8 +447,8 @@ textarea.big{height:auto;min-height:92px;padding:16px 22px;resize:vertical;line-
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
   .js [data-s]{opacity:1;transform:none}
-  .vms-marq{overflow-x:auto}
-  .vms-track{animation:none}
+  .pay-marq,.vms-marq{overflow-x:auto}
+  .pay-track,.vms-track{animation:none}
 }
 </style>
 </head>
@@ -371,13 +457,12 @@ textarea.big{height:auto;min-height:92px;padding:16px 22px;resize:vertical;line-
 
 <header class="nav" id="nav">
   <div class="nav-in">
-    <a href="#home" class="logo" aria-label="Magic Store, нүүр хуудас"><img src="img/logo.png" width="44" height="44" alt="Magic Store"></a>
+    <a href="#home" class="logo" aria-label="Magic Store, нүүр хуудас"><img class="logo-c" src="img/logo-magic-hd.png" width="366" height="170" alt="Magic Store"><img class="logo-w" src="img/logo-magic-white.png" width="366" height="170" alt=""></a>
     <ul class="links" id="links">
-      <li><a href="#why" data-sec="why">Давуу тал</a></li>
+      <li><a href="#home" data-sec="home">Нүүр</a></li>
       <li><a href="#vms" data-sec="vms">Программ хангамж</a></li>
-      <li><a href="#partner" data-sec="partner">Хамтрах</a></li>
-      <li><a href="#products" data-sec="products">Бүтээгдэхүүн</a></li>
-      <li><a href="#faq" data-sec="faq">Асуулт</a></li>
+      <li><a href="#partner" data-sec="partner products">Бүтээгдэхүүн үйлчилгээ</a></li>
+      <li class="links-cta"><a href="#contact" data-sec="contact">Захиалга өгөх</a></li>
     </ul>
     <a href="#contact" class="btn btn--solid">Захиалга өгөх</a>
     <button class="burger" id="burger" type="button" aria-label="Цэс нээх" aria-expanded="false" aria-controls="links"><i class="ph ph-list" aria-hidden="true"></i></button>
@@ -386,47 +471,42 @@ textarea.big{height:auto;min-height:92px;padding:16px 22px;resize:vertical;line-
 
 <main id="main">
 <!-- ================= HERO ================= -->
-<section class="story hero in" id="home" aria-label="Magic Store">
-  <div class="story-bg"></div>
-  <div class="hero-in">
-    <div class="hero-stage">
-      <h1 class="hero-big"><span class="vh">Magic Store: худалдагчгүй ухаалаг дэлгүүр. </span><span class="hb-l" aria-hidden="true" data-s style="--i:0"><span>Retail</span><span>tech</span></span> <span class="hb-r" aria-hidden="true" data-s style="--i:1">vending</span></h1>
-      <div class="hero-vm" data-s style="--i:2"><img src="img/machine-hero2.webp" width="560" height="750" alt="Magic Store вэндинг машин" fetchpriority="high"></div>
+<section class="hero in" id="home" aria-label="Magic Store">
+  <div class="wrap hero-in">
+    <div class="hero-copy">
+      <h1 class="hero-h1" data-s style="--i:0"><span class="vh">Magic Store: худалдагчгүй ухаалаг дэлгүүр. </span><b>Retail<br>tech</b><span>vending</span></h1>
+      <p class="hero-tag" data-s style="--i:1"><em>#Танаас 5 алхамд</em><b>Magic store</b></p>
     </div>
-    <div class="hero-cta" data-s style="--i:3">
-      <a class="btn btn--light" href="#contact">Захиалга өгөх</a>
-      <a class="btn btn--dark" href="#products">Машинууд үзэх</a>
-    </div>
+    <div class="hero-vm" data-s style="--i:2"><img src="img/hero-machine.webp" width="432" height="378" alt="Magic Store вэндинг машин" fetchpriority="high"></div>
   </div>
-  <!-- scroll хийхэд hero-н дараа нэг нэгээрээ орж ирнэ (v1 шиг) -->
-  <div class="layer" id="what">
-  <div class="wrap what-in">
-    <div class="what-copy">
-      <h2 class="h2">Magic Store гэж юу вэ?</h2>
-      <p>Хэрэглэгчийн өдөр тутмын хэрэгцээг хүссэн цагт нь, хамгийн ойр байршлаас хангадаг 24/7 ухаалаг өөртөө үйлчлэх дэлгүүр.</p>
-    </div>
+</section>
+
+<!-- ================= ТӨЛБӨРИЙН СИСТЕМ ================= -->
+<section class="pays" aria-label="Бүх төрлийн төлбөрийн систем">
+  <div class="pay-marq" data-s style="--i:0">
+    <ul class="pay-track"><li><img src="img/pay/qpay.png" width="64" height="68" alt="QPay" loading="lazy"></li><li><img src="img/pay/pass.png" width="210" height="68" alt="pass" loading="lazy"></li><li><img src="img/pay/toki.png" width="69" height="69" alt="Toki" loading="lazy"></li><li><img src="img/pay/socialpay.png" width="95" height="96" alt="SocialPay" loading="lazy"></li><li><img src="img/pay/hipay.png" width="187" height="71" alt="hipay" loading="lazy"></li><li><img src="img/pay/monpay.png" width="131" height="96" alt="monpay" loading="lazy"></li><li><img src="img/pay/tino.png" width="293" height="67" alt="Tino pay" loading="lazy"></li><li><img src="img/pay/qpay.png" width="64" height="68" alt="QPay" loading="lazy"></li><li><img src="img/pay/pass.png" width="210" height="68" alt="pass" loading="lazy"></li><li><img src="img/pay/toki.png" width="69" height="69" alt="Toki" loading="lazy"></li><li><img src="img/pay/socialpay.png" width="95" height="96" alt="SocialPay" loading="lazy"></li><li><img src="img/pay/hipay.png" width="187" height="71" alt="hipay" loading="lazy"></li><li><img src="img/pay/monpay.png" width="131" height="96" alt="monpay" loading="lazy"></li><li><img src="img/pay/tino.png" width="293" height="67" alt="Tino pay" loading="lazy"></li></ul>
+    <ul class="pay-track" aria-hidden="true"><li><img src="img/pay/qpay.png" width="64" height="68" alt="QPay" loading="lazy"></li><li><img src="img/pay/pass.png" width="210" height="68" alt="pass" loading="lazy"></li><li><img src="img/pay/toki.png" width="69" height="69" alt="Toki" loading="lazy"></li><li><img src="img/pay/socialpay.png" width="95" height="96" alt="SocialPay" loading="lazy"></li><li><img src="img/pay/hipay.png" width="187" height="71" alt="hipay" loading="lazy"></li><li><img src="img/pay/monpay.png" width="131" height="96" alt="monpay" loading="lazy"></li><li><img src="img/pay/tino.png" width="293" height="67" alt="Tino pay" loading="lazy"></li><li><img src="img/pay/qpay.png" width="64" height="68" alt="QPay" loading="lazy"></li><li><img src="img/pay/pass.png" width="210" height="68" alt="pass" loading="lazy"></li><li><img src="img/pay/toki.png" width="69" height="69" alt="Toki" loading="lazy"></li><li><img src="img/pay/socialpay.png" width="95" height="96" alt="SocialPay" loading="lazy"></li><li><img src="img/pay/hipay.png" width="187" height="71" alt="hipay" loading="lazy"></li><li><img src="img/pay/monpay.png" width="131" height="96" alt="monpay" loading="lazy"></li><li><img src="img/pay/tino.png" width="293" height="67" alt="Tino pay" loading="lazy"></li></ul>
   </div>
-  <img class="what-vm" src="img/slide-machine.webp" width="702" height="940" alt="Magic Store вэндинг машин" loading="lazy">
-</div>
-  <div class="layer" id="why">
-  <div class="wrap why">
-    <div class="why-art" id="whyArt" aria-hidden="true"><img class="on" src="img/why-self.webp" alt="" loading="lazy"><img src="img/why-247.webp" alt="" loading="lazy"><img src="img/why-promo.webp" alt="" loading="lazy"><img src="img/pay.png" alt="" loading="lazy"><img src="img/why-vms.webp" alt="" loading="lazy"><img src="img/why-service.webp" alt="" loading="lazy"><img src="img/why-call.webp" alt="" loading="lazy"><img src="img/why-power.webp" alt="" loading="lazy"><img src="img/why-eco.webp" alt="" loading="lazy"></div>
-    <div class="why-copy">
-      <h2 class="why-h">Яагаад Magic Store вэ?</h2>
-      <ul class="why-list" id="whyList" aria-live="polite">
-        <li class="on">Өөртөө үйлчлэх</li><li>24/7 тасралтгүй үйл ажиллагаа</li><li>Урамшууллын систем</li><li>Бүх төрлийн төлбөрийн шийдэл</li><li>VMS программ хангамж</li><li>Засвар үйлчилгээ</li><li>Нэгдсэн дуудлагын төв</li><li>Цахилгаан зарцуулалт бага</li><li>Байгаль орчинд ээлтэй</li>
-      </ul>
-      <div class="why-rail" id="whyRail" aria-hidden="true"></div>
-    </div>
-  </div>
-</div>
 </section>
 
 <!-- ================= ПРОГРАММ ХАНГАМЖ ================= -->
-<section class="sec rule" id="vms">
+<section class="sec" id="vms"><i class="vms-snap a" aria-hidden="true"></i><i class="vms-snap b" aria-hidden="true"></i>
+  <div class="vms-wide">
+    <div class="vms-panel" data-s style="--i:0">
+      <h2 class="h2 vms-h" data-s>Программ хангамж</h2>
+      <p class="vms-name"><svg class="vms-ico" viewBox="0 0 100 76" width="104" height="79" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="3" y="20" width="32" height="53" rx="3" fill="currentColor" stroke="none"/><rect x="7" y="25" width="17" height="34" rx="1.5" fill="#fff" stroke="none"/>
+        <path d="M7 36.5h17M7 48h17" stroke-width="2"/><path d="M10.5 29v4M15.5 29v4M20.5 29v4M10.5 40.5v4M15.5 40.5v4M20.5 40.5v4M10.5 52v4M20.5 52v4" stroke-width="2.5"/>
+        <rect x="27" y="25" width="5" height="7" rx="1" fill="#fff" stroke="none"/><path d="M28 37h3M28 41h3M28 45h3" stroke="#fff" stroke-width="2"/><rect x="9" y="63" width="14" height="5" rx="1" fill="#fff" stroke="none"/>
+        <path d="M48 40h36a9 9 0 0 0 1-17.9a14 14 0 0 0-26.5-5.5a10 10 0 0 0-14 8.6a7.5 7.5 0 0 0 3.5 14.8z"/><path d="M60 35v-4M66 35v-7M72 35v-5M78 35v-9" stroke-width="3.5"/>
+        <rect x="47" y="45" width="32" height="22" rx="2" fill="#fff"/><circle cx="56" cy="56" r="5"/><path d="M56 51v5h5M65 52h9M65 57h9M65 62h6" stroke-width="2"/>
+        <circle cx="85" cy="65" r="10" fill="#fff" stroke="none"/><circle cx="85" cy="65" r="7.5" stroke-width="4" stroke-dasharray="3 2.9" stroke-linecap="butt"/><circle cx="85" cy="65" r="4.5" stroke-width="3.5"/>
+      </svg><span>Vending<br>Management<br>System (vms)</span></p>
+      <p class="vms-sub">Вендинг бизнесээ хаанаас ч,<br>хэзээ ч ухаалгаар удирд.</p>
+      <figure class="vms-shot"><img src="img/vms-devices.webp" width="1400" height="691" alt="VMS программын дэлгэц компьютер, ноутбук, таблет дээр" loading="lazy"></figure>
+    </div>
+  </div>
   <div class="wrap">
-    <h2 class="h2 vms-h" data-s style="--i:0">Программ хангамж</h2>
-    <figure class="vms-shot" data-s style="--i:1"><img src="img/vms-devices.webp" width="1400" height="691" alt="VMS программын дэлгэц компьютер, ноутбук, таблет дээр" loading="lazy"></figure>
     <div class="vms-marq" aria-label="VMS боломжууд" data-s style="--i:2">
       <ul class="vms-track"><li><i class="ph ph-squares-four" aria-hidden="true"></i>Нэгдсэн удирдлага</li><li><i class="ph ph-pulse" aria-hidden="true"></i>Бодит цагийн хяналт</li><li><i class="ph ph-chart-bar" aria-hidden="true"></i>Борлуулалтын тайлан</li><li><i class="ph ph-package" aria-hidden="true"></i>Бараа материалын удирдлага</li><li><i class="ph ph-wallet" aria-hidden="true"></i>Орлогын хяналт</li><li><i class="ph ph-trend-down" aria-hidden="true"></i>Зардал бууруулах</li></ul>
       <ul class="vms-track" aria-hidden="true"><li><i class="ph ph-squares-four" aria-hidden="true"></i>Нэгдсэн удирдлага</li><li><i class="ph ph-pulse" aria-hidden="true"></i>Бодит цагийн хяналт</li><li><i class="ph ph-chart-bar" aria-hidden="true"></i>Борлуулалтын тайлан</li><li><i class="ph ph-package" aria-hidden="true"></i>Бараа материалын удирдлага</li><li><i class="ph ph-wallet" aria-hidden="true"></i>Орлогын хяналт</li><li><i class="ph ph-trend-down" aria-hidden="true"></i>Зардал бууруулах</li></ul>
@@ -449,18 +529,57 @@ textarea.big{height:auto;min-height:92px;padding:16px 22px;resize:vertical;line-
         <div><h3>Хаана ч байрших боломжтой</h3><p>Зай талбайн зөв ашиглалт: ердөө 2 м² талбай хангалттай.</p></div>
         <img src="img/plan.webp" width="1040" height="710" alt="2 м² талбайд байршуулсан Magic Store-ийн байрны зураг" loading="lazy">
       </div>
+      <button type="button" class="pt-card" data-pt="rent" aria-haspopup="dialog" aria-expanded="false" aria-controls="ptPop"><i class="ph ph-key" aria-hidden="true"></i><b>Түрээсийн үйлчилгээ<i class="ph-bold ph-arrow-up-right" aria-hidden="true"></i></b></button>
+      <button type="button" class="pt-card" data-pt="buy" aria-haspopup="dialog" aria-expanded="false" aria-controls="ptPop"><i class="ph ph-shopping-cart-simple" aria-hidden="true"></i><b>Машин худалдан авах<i class="ph-bold ph-arrow-up-right" aria-hidden="true"></i></b></button>
       <a class="pt-card" href="#contact" data-dir="d1"><i class="ph ph-map-pin" aria-hidden="true"></i><b>Автомат машин суурилуулах<i class="ph-bold ph-arrow-up-right" aria-hidden="true"></i></b></a>
-      <a class="pt-card" href="#contact" data-dir="d2"><i class="ph ph-key" aria-hidden="true"></i><b>Түрээсийн үйлчилгээ<i class="ph-bold ph-arrow-up-right" aria-hidden="true"></i></b></a>
-      <a class="pt-card" href="#contact"><i class="ph ph-monitor-play" aria-hidden="true"></i><b>Сурталчилгаа байршуулах<i class="ph-bold ph-arrow-up-right" aria-hidden="true"></i></b></a>
+      <dialog class="pt-pop" id="ptPop" aria-labelledby="ptPopT"><button class="pt-x" type="button" aria-label="Хаах" data-close><i class="ph ph-x" aria-hidden="true"></i></button><div id="ptPopBody"></div></dialog>
     </div>
   </div>
+  <template id="tpl-rent">
+    <div class="terms"><h3>Түрээсийн нөхцөл</h3>
+      <p class="terms-lede">Машиныг өөрийн бизнесийн хэрэгцээ, боломжид нийцүүлэн түрээслэн ашиглах боломжтой.</p>
+      <!-- ТҮРЭЭСИЙН ҮНЭ: эх баримтад (АВТОМАТ ХУДАЛДААНЫ МАШИН ТҮРЭЭСЛЭХ.docx) сарын түрээс, барьцааны дүн байхгүй. Ирмэгц энд <table class="terms-price"> хүснэгт нэмнэ (CSS бэлэн). -->
+      <h4 class="terms-sub">Хэрхэн түрээслэх вэ?</h4>
+      <ol class="terms-steps">
+          <li style="--i:0"><b>Хүсэлт өгөх</b><p>Доорх формоор түрээслэх хүсэлтээ илгээнэ.</p></li>
+          <li style="--i:1"><b>Гэрээ байгуулах</b><p>Хамгийн багадаа 6 сарын хугацаатай. Эхний 2 сарын төлбөр болон гэрээнд заасан барьцааг төлнө.</p></li>
+          <li style="--i:2"><b>Систем, зааварчилгаа</b><p>Удирдлагын системд (VMS) нэвтрэх эрх нээж, ашиглалтын зааварчилгаа өгнө.</p></li>
+          <li style="--i:3"><b>Борлуулалт эхлэх</b><p>Орлого таны дансанд шууд орно. Түрээсийн хугацаанд засвар, үйлчилгээг бид дэмжинэ.</p></li>
+      </ol>
+      <h4 class="terms-sub">Танд ашигтай нь</h4>
+      <ul class="terms-benefits">
+          <li><i class="ph ph-wallet" aria-hidden="true"></i><b>Орлогоо шууд хүлээн авах</b><p>Борлуулалтын орлого түрээслэгчийн өөрийн дансанд шууд төвлөрнө.</p></li>
+          <li><i class="ph ph-tag" aria-hidden="true"></i><b>Үнийн уян хатан бодлого</b><p>Худалдаалах бүтээгдэхүүний борлуулах үнийг түрээслэгч өөрөө тогтооно.</p></li>
+          <li><i class="ph ph-squares-four" aria-hidden="true"></i><b>Бүтээгдэхүүний сонголтоо удирдах</b><p>Машинаар худалдаалах бүтээгдэхүүний нэр төрөл, сонголтыг түрээслэгч өөрөө хариуцна.</p></li>
+      </ul>
+      <div class="terms-foot"><a class="btn btn--solid terms-cta" href="#contact" data-dir="d2">Түрээслэх хүсэлт өгөх <i class="ph-bold ph-arrow-right" aria-hidden="true"></i></a><button type="button" class="terms-switch" data-switch="buy">Худалдан авах нөхцөл харах</button></div>
+    </div>
+  </template>
+  <template id="tpl-buy">
+    <div class="terms"><h3>Худалдан авах нөхцөл</h3>
+      <p class="terms-lede">Машиныг бүрэн төлбөрөөр, зээлээр эсвэл түрээсэлж байсан машинаа худалдан авах хэлбэрээр өмчлөх боломжтой.</p>
+      <h4 class="terms-sub">Хэрхэн худалдан авах вэ?</h4>
+      <ol class="terms-steps">
+          <li style="--i:0"><b>Хүсэлт өгөх</b><p>Доорх формоор худалдан авах хүсэлтээ илгээнэ.</p></li>
+          <li style="--i:1"><b>Загвараа сонгох</b><p>Бизнесийн хэрэгцээндээ тохирох машины загварыг сонгоно.</p></li>
+          <li style="--i:2"><b>Төлбөрөө төлөх</b><p>Бүрэн төлбөрөөр, эсвэл 50% урьдчилгаатай зээлээр (12 сар, жилийн 18%). Түрээсэлж байсан машинаа элэгдлийг тооцон авч болно.</p></li>
+          <li style="--i:3"><b>Ашиглаж эхлэх</b><p>Систем ашиглалтын төлбөр машин тус бүрд сарын 50,000 ₮. Орлого таны дансанд шууд орно.</p></li>
+      </ol>
+      <h4 class="terms-sub">Танд ашигтай нь</h4>
+      <ul class="terms-benefits">
+          <li><i class="ph ph-wallet" aria-hidden="true"></i><b>Орлогоо бүрэн удирдах</b><p>Машинаар хийгдсэн борлуулалтын орлого худалдан авагчийн өөрийн дансанд шууд төвлөрнө.</p></li>
+          <li><i class="ph ph-tag" aria-hidden="true"></i><b>Үнээ бие даан тогтоох</b><p>Зах зээлийн эрэлт, бизнесийн бодлогодоо нийцүүлэн борлуулах үнээ өөрөө тогтооно.</p></li>
+          <li><i class="ph ph-squares-four" aria-hidden="true"></i><b>Нэр төрлөө чөлөөтэй сонгох</b><p>Бүтээгдэхүүний сонголт, нөөц бүрдүүлэлт, борлуулалтыг худалдан авагч өөрөө хариуцна.</p></li>
+      </ul>
+      <div class="terms-foot"><a class="btn btn--solid terms-cta" href="#contact" data-dir="d4">Худалдан авах хүсэлт өгөх <i class="ph-bold ph-arrow-right" aria-hidden="true"></i></a><button type="button" class="terms-switch" data-switch="rent">Түрээсийн нөхцөл харах</button></div>
+    </div>
+  </template>
 </section>
 
 <!-- ================= БҮТЭЭГДЭХҮҮН ================= -->
 <section class="sec rule" id="products">
   <div class="wrap">
     <h2 class="h2" data-s style="--i:0">Бүтээгдэхүүн</h2>
-    <div class="mc-bar" data-s style="--i:1"><div class="mc-cats" id="mcCats" role="group" aria-label="Машины төрөл"></div></div>
     <div class="mc-split" data-s style="--i:2">
       <div class="mc-list" id="mcList" role="listbox" aria-label="Машинууд"></div>
       <div class="mc-detail" id="mcDetail" aria-live="polite"></div>
@@ -469,9 +588,10 @@ textarea.big{height:auto;min-height:92px;padding:16px 22px;resize:vertical;line-
 </section>
 
 <!-- ================= FAQ ================= -->
-<section class="sec rule" id="faq">
+<section class="sec" id="faq">
   <div class="wrap faq">
     <h2 class="h2" data-s style="--i:0">Түгээмэл асуулт</h2>
+    <p class="faq-sub" data-s style="--i:0">Хариултаа олсонгүй юу? <a href="tel:75056262">7505-6262</a> утсаар эсвэл <a href="#contact">маягтаар</a> холбогдоорой.</p>
     <div class="faq-list" id="faqList" data-s style="--i:1"></div>
     <button type="button" class="btn btn--solid faq-more" id="faqMore">Бүгдийг харах</button>
   </div>
@@ -485,87 +605,85 @@ textarea.big{height:auto;min-height:92px;padding:16px 22px;resize:vertical;line-
     </div>
     <div class="form-card" data-s style="--i:1">
       <form id="orderForm" novalidate>
-        <div class="q-top"><button type="button" class="q-back" hidden><i aria-hidden="true" class="ph-bold ph-arrow-left"></i>Буцах</button><span class="q-count" id="qCount" aria-live="polite">1 / 5</span></div>
-        <div class="q-bar" aria-hidden="true"><i id="qBar"></i></div>
-
-        <div class="qstep">
-          <div class="field" data-f="dir">
-            <span class="q-title" id="dirLbl">Юу сонирхож байна вэ?</span>
-            <div class="chips" role="radiogroup" aria-labelledby="dirLbl">
+        <div class="field" data-f="dir">
+          <span class="lbl" id="dirLbl">Юу сонирхож байна вэ?</span>
+          <div class="chips" role="radiogroup" aria-labelledby="dirLbl">
             <div class="chip"><input type="radio" name="direction" id="d1" value="place" required><label for="d1"><i aria-hidden="true" class="ph ph-map-pin"></i>Байршуулах</label></div>
             <div class="chip"><input type="radio" name="direction" id="d2" value="rent"><label for="d2"><i aria-hidden="true" class="ph ph-key"></i>Түрээслэх</label></div>
             <div class="chip"><input type="radio" name="direction" id="d3" value="franchise"><label for="d3"><i aria-hidden="true" class="ph ph-handshake"></i>Франчайз</label></div>
+            <div class="chip"><input type="radio" name="direction" id="d4" value="buy"><label for="d4"><i aria-hidden="true" class="ph ph-shopping-cart-simple"></i>Худалдан авах</label></div>
           </div>
-            <span class="err">Аль нэгийг нь сонгоно уу.</span>
+          <span class="err">Аль нэгийг нь сонгоно уу.</span>
+        </div>
+        <!-- "Худалдан авах" сонгоход л гарна. Загвар, үнэ: АВТОМАТ ХУДАЛДААНЫ МАШИН ТҮРЭЭСЛЭХ.docx — "Машины загвар, үнэ" -->
+        <div class="field" data-f="model" id="modelField" hidden>
+          <label class="lbl" for="model">Машины загвар</label>
+          <div class="sel-wrap">
+            <select class="big" id="model" name="model" disabled>
+              <option value="">Сонгоно уу</option>
+              <option value="BVM-RI310plus">BVM-RI310plus — 23,000,000 ₮</option>
+              <option value="BVM-RI310">BVM-RI310 — 22,000,000 ₮</option>
+              <option value="BVM-RI210plus">BVM-RI210plus — 18,000,000 ₮</option>
+              <option value="BVM-RI210">BVM-RI210 — 17,000,000 ₮</option>
+              <option value="BVM-UI110">BVM-UI110 — 12,000,000 ₮</option>
+            </select>
+            <span class="chev" aria-hidden="true"><i aria-hidden="true" class="ph-bold ph-caret-down"></i></span>
           </div>
+          <span class="err">Машины загвараа сонгоно уу.</span>
         </div>
-
-        <div class="qstep" hidden>
-          <div class="field" data-f="name"><label class="q-title" for="name">Таны нэр хэн бэ?</label><input class="big" id="name" name="fullName" autocomplete="name" required><span class="err">Нэрээ оруулна уу.</span></div>
-          <button type="button" class="q-next">Үргэлжлүүлэх <i aria-hidden="true" class="ph-bold ph-arrow-right"></i></button>
-        </div>
-
-        <div class="qstep" hidden>
+        <div class="row2">
+          <div class="field" data-f="name"><label class="lbl" for="name">Нэр</label><input class="big" id="name" name="fullName" autocomplete="name" required><span class="err">Нэрээ оруулна уу.</span></div>
           <div class="field" data-f="phone">
-            <label class="q-title" for="phone">Утасны дугаар?</label>
+            <label class="lbl" for="phone">Утасны дугаар</label>
             <div class="pre-wrap"><span class="pre" aria-hidden="true">+976</span><input class="big" id="phone" name="phone" type="tel" placeholder="8811 2233" inputmode="numeric" autocomplete="tel-national" required></div>
             <span class="err">8 оронтой дугаар оруулна уу.</span>
           </div>
-          <button type="button" class="q-next">Үргэлжлүүлэх <i aria-hidden="true" class="ph-bold ph-arrow-right"></i></button>
         </div>
-
-        <div class="qstep" hidden>
-          <span class="q-title">Хаана байрлуулах вэ?</span>
-          <div class="row2 row2--keep">
-            <div class="field" data-f="loc">
-              <label class="lbl" for="city">Хот / аймаг</label>
-              <div class="sel-wrap">
-                <select class="big" id="city" name="city" required>
+        <div class="row2 row2--keep">
+          <div class="field" data-f="loc">
+            <label class="lbl" for="city">Хот / аймаг</label>
+            <div class="sel-wrap">
+              <select class="big" id="city" name="city" required>
                 <option value="">Сонгоно уу</option>
                 <option>Улаанбаатар</option><option>Архангай</option><option>Баян-Өлгий</option><option>Баянхонгор</option><option>Булган</option><option>Говь-Алтай</option><option>Говьсүмбэр</option><option>Дархан-Уул</option><option>Дорноговь</option><option>Дорнод</option><option>Дундговь</option><option>Завхан</option><option>Орхон</option><option>Өвөрхангай</option><option>Өмнөговь</option><option>Сүхбаатар</option><option>Сэлэнгэ</option><option>Төв</option><option>Увс</option><option>Ховд</option><option>Хөвсгөл</option><option>Хэнтий</option>
               </select>
-                <span class="chev" aria-hidden="true"><i aria-hidden="true" class="ph-bold ph-caret-down"></i></span>
-              </div>
-              <span class="err">Хот эсвэл аймгаа сонгоно уу.</span>
+              <span class="chev" aria-hidden="true"><i aria-hidden="true" class="ph-bold ph-caret-down"></i></span>
             </div>
-            <div class="field" data-f="dist">
-              <label class="lbl" for="dist" id="distLbl">Дүүрэг</label>
-              <div class="sel-wrap" id="distSel">
-                <select class="big" id="dist" name="district" disabled>
+            <span class="err">Хот эсвэл аймгаа сонгоно уу.</span>
+          </div>
+          <div class="field" data-f="dist">
+            <label class="lbl" for="dist" id="distLbl">Дүүрэг</label>
+            <div class="sel-wrap" id="distSel">
+              <select class="big" id="dist" name="district" disabled>
                 <option value="">Сонгоно уу</option>
                 <option>Баянгол</option><option>Баянзүрх</option><option>Сүхбаатар</option><option>Хан-Уул</option><option>Чингэлтэй</option><option>Сонгинохайрхан</option><option>Налайх</option><option>Багануур</option><option>Багахангай</option>
               </select>
-                <span class="chev" aria-hidden="true"><i aria-hidden="true" class="ph-bold ph-caret-down"></i></span>
-              </div>
-              <input class="big" id="sum" name="district" autocomplete="off" placeholder="Сум, багийн нэр" aria-labelledby="distLbl" hidden disabled>
-              <span class="err">Дүүргээ сонгоно уу.</span>
+              <span class="chev" aria-hidden="true"><i aria-hidden="true" class="ph-bold ph-caret-down"></i></span>
             </div>
+            <input class="big" id="sum" name="district" autocomplete="off" placeholder="Сум, багийн нэр" aria-labelledby="distLbl" hidden disabled>
+            <span class="err">Дүүргээ сонгоно уу.</span>
           </div>
-          <button type="button" class="q-next">Үргэлжлүүлэх <i aria-hidden="true" class="ph-bold ph-arrow-right"></i></button>
         </div>
-
-        <div class="qstep" hidden>
-          <span class="q-title">Сүүлчийн алхам <small>нэмэлт мэдээлэл заавал биш</small></span>
-          <div class="field">
-            <span class="lbl" id="typeLbl">Хэлбэр</span>
-            <div class="seg" role="radiogroup" aria-labelledby="typeLbl">
-              <input type="radio" name="type" id="t1" value="person" checked><label for="t1">Хувь хүн</label>
-              <input type="radio" name="type" id="t2" value="org"><label for="t2">Байгууллага</label>
-            </div>
-          </div>
-          <div class="field">
-            <label class="lbl" for="addr">Дэлгэрэнгүй хаяг</label>
-            <input class="big" id="addr" name="address" autocomplete="street-address" placeholder="Байр, байгууллага, давхар, тоот">
-          </div>
-          <div class="field">
-            <label class="lbl" for="note">Нэмэлт мэдээлэл</label>
-            <textarea class="big" id="note" name="note" rows="2" placeholder="Асуулт, хүсэлт байвал бичнэ үү"></textarea>
-          </div>
-          <div class="field" data-f="captcha"><div id="cfBox"></div><span class="err">Та робот биш гэдгээ баталгаажуулна уу.</span></div>
-          <button class="send" type="submit">Илгээх <i aria-hidden="true" class="ph-bold ph-arrow-right"></i></button>
-          <p class="form-error" id="formError" role="alert">Илгээхэд алдаа гарлаа. Дахин оролдоно уу.</p>
-          <p class="form-note">Таны мэдээллийг зөвхөн холбогдох зорилгоор ашиглана.</p>
+        <div class="field">
+          <label class="lbl" for="addr">Дэлгэрэнгүй хаяг <span class="opt">заавал биш</span></label>
+          <input class="big" id="addr" name="address" autocomplete="street-address" placeholder="Байр, байгууллага, давхар, тоот">
         </div>
+        <div class="field">
+          <span class="lbl" id="typeLbl">Хэлбэр</span>
+          <div class="seg" role="radiogroup" aria-labelledby="typeLbl">
+            <input type="radio" name="type" id="t1" value="person" checked><label for="t1">Хувь хүн</label>
+            <input type="radio" name="type" id="t2" value="org"><label for="t2">Байгууллага</label>
+          </div>
+        </div>
+        <div class="field">
+          <label class="lbl" for="note">Нэмэлт мэдээлэл <span class="opt">заавал биш</span></label>
+          <textarea class="big" id="note" name="note" rows="2" placeholder="Асуулт, хүсэлт байвал бичнэ үү"></textarea>
+        </div>
+        <!-- shortcut: туршилтын site key (үргэлж давна), нийтлэхээс өмнө Cloudflare Turnstile-ийн бодит site key-ээр солих -->
+        <div class="field" data-f="captcha"><div class="cf-turnstile" data-sitekey="1x00000000000000000000AA" data-size="flexible" data-callback="captchaOk"></div><span class="err">Та робот биш гэдгээ баталгаажуулна уу.</span></div>
+        <button class="send" type="submit">Илгээх <i aria-hidden="true" class="ph-bold ph-arrow-right"></i></button>
+        <p class="form-error" id="formError" role="alert">Илгээхэд алдаа гарлаа. Дахин оролдоно уу.</p>
+        <p class="form-note">Таны мэдээллийг зөвхөн холбогдох зорилгоор ашиглана.</p>
       </form>
       <div class="ok-box" id="okBox" role="status" tabindex="-1"><div class="ok"><i aria-hidden="true" class="ph-bold ph-check"></i></div><b>Хүсэлт хүлээн авлаа</b><p>Бид удахгүй тантай холбогдох болно.</p></div>
     </div>
@@ -578,14 +696,13 @@ textarea.big{height:auto;min-height:92px;padding:16px 22px;resize:vertical;line-
   <div class="wrap">
     <div class="ft-top">
       <div class="ft-brand">
-        <a href="#home" class="logo" aria-label="Magic Store, нүүр хуудас"><img src="img/logo.png" width="44" height="44" alt="Magic Store"></a>
+        <a href="#home" class="logo" aria-label="Magic Store, нүүр хуудас"><img src="img/logo-magic-white.png" width="366" height="170" alt="Magic Store"></a>
         <div class="ft-social"><a href="https://www.facebook.com/magicstore.mn.official/" aria-label="Facebook" target="_blank" rel="noopener"><i class="ph-fill ph-facebook-logo" aria-hidden="true"></i></a><a href="https://www.instagram.com/magicstore.mn/" aria-label="Instagram" target="_blank" rel="noopener"><i class="ph ph-instagram-logo" aria-hidden="true"></i></a><a href="https://www.youtube.com/@MagicStore24.7" aria-label="YouTube" target="_blank" rel="noopener"><i class="ph-fill ph-youtube-logo" aria-hidden="true"></i></a></div>
       </div>
       <nav aria-label="Footer цэс">
         <ul class="ft-links">
-          <li><a href="#why">Давуу тал</a></li>
+          <li><a href="#home">Нүүр</a></li>
           <li><a href="#vms">Программ хангамж</a></li>
-          <li><a href="#partner">Хамтрах</a></li>
           <li><a href="#products">Бүтээгдэхүүн</a></li>
           <li><a href="#faq">Түгээмэл асуулт</a></li>
           <li><a href="#contact">Захиалга өгөх</a></li>
@@ -601,6 +718,7 @@ textarea.big{height:auto;min-height:92px;padding:16px 22px;resize:vertical;line-
     <div class="ft-bottom"><span>© <span id="yr">2026</span> Мэйжик Тек Монголиа ХХК</span><a href="#home" class="to-top">Дээш буцах <i class="ph ph-arrow-up" aria-hidden="true"></i></a></div>
   </div>
 </footer>
+<a class="fab-top" href="#home" aria-label="Дээш буцах"><i class="ph-bold ph-arrow-line-up" aria-hidden="true"></i></a>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
@@ -612,7 +730,8 @@ textarea.big{height:auto;min-height:92px;padding:16px 22px;resize:vertical;line-
    https://challenges.cloudflare.com/turnstile/v0/siteverify дээр шалгах ёстой.
    ========================================================= */
 const FORM_ENDPOINT = '';
-const TURNSTILE_SITE_KEY = '1x00000000000000000000AA'; // shortcut: туршилтын key (үргэлж давна), нийтлэхээс өмнө бодит key-ээр солих
+// Хүсэлтийн имэйл: endpoint (backend / Formspree-ийн _cc) энэ `to`, `cc` утгыг ашиглан илгээх ёстой. Хөтөч өөрөө имэйл илгээж чадахгүй.
+const FORM_TO = 'info@mtm.mn', FORM_CC = 'Batzaya.B@mtm.mn';
 function captchaOk(){ document.querySelector('[data-f="captcha"]').classList.remove('invalid'); }
 
 addEventListener('DOMContentLoaded', () => {
@@ -629,45 +748,94 @@ if ('IntersectionObserver' in window) {
 
 /* ---------- nav ---------- */
 const nav = $('#nav'), burger = $('#burger'), navLinks = $$('.links a');
+const fab = $('.fab-top');
+const navScroll = () => { nav.classList.toggle('scrolled', scrollY > 40); fab.classList.toggle('show', scrollY > innerHeight * .8); };
+navScroll(); addEventListener('scroll', navScroll, { passive:true });
 burger.addEventListener('click', () => { const o = nav.classList.toggle('open'); burger.setAttribute('aria-expanded', o); burger.setAttribute('aria-label', o ? 'Цэс хаах' : 'Цэс нээх'); burger.innerHTML = o ? '<i class="ph ph-x" aria-hidden="true"></i>' : '<i class="ph ph-list" aria-hidden="true"></i>'; });
 addEventListener('keydown', e => { if (e.key === 'Escape' && nav.classList.contains('open')) { burger.click(); burger.focus(); } });
 navLinks.forEach(a => a.addEventListener('click', () => { if (nav.classList.contains('open')) burger.click(); }));
 if ('IntersectionObserver' in window) {
-  const secIO = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) navLinks.forEach(a => a.classList.toggle('on', a.dataset.sec === e.target.id)); }), { rootMargin:'-50% 0px -50% 0px' });
+  const secIO = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) navLinks.forEach(a => a.classList.toggle('on', a.dataset.sec.split(' ').includes(e.target.id))); }), { rootMargin:'-50% 0px -50% 0px' });
   $$('main section[id]').forEach(s => secIO.observe(s));
 }
 
-/* ---------- Story: v1 шиг hero pin хийгдэж, scroll-оор "Magic Store гэж юу вэ?" ба "Яагаад" дараалан солигдоно ---------- */
-const wLi = $$('#whyList li'), wImg = $$('#whyArt img'), wRail = $('#whyRail');
-wRail.innerHTML = wLi.map((l, i) => `<button type="button" tabindex="-1"${i ? '' : ' class="on"'}></button>`).join('');
-const wBtn = $$('button', wRail); let wi = 0, st = null;
-const wGo = i => { wi = i; wLi.forEach((l, k) => l.classList.toggle('on', k === i)); wImg.forEach((m, k) => m.classList.toggle('on', k === i)); wBtn.forEach((b, k) => b.classList.toggle('on', k === i)); };
+/* ---------- Scroll эффект: зөөлөн scroll, гарчгийн үг дээш гарах, зураг орж ирэхдээ эгцлэх ---------- */
 if (!RM && window.gsap && window.ScrollTrigger) {
   gsap.registerPlugin(ScrollTrigger);
-  const wp = { v:0 };
-  const tl = gsap.timeline({ defaults:{ ease:'power2.inOut' }, scrollTrigger:{
-    trigger:'#home', start:'top top', end:() => innerWidth <= 900 ? '+=220%' : '+=300%', pin:true, scrub:.9, anticipatePin:1, invalidateOnRefresh:true,
-    onUpdate:self => { const on = self.animation.time() >= self.animation.labels.why; navLinks.forEach(a => { if (a.dataset.sec === 'why') a.classList.toggle('on', on); else if (on) a.classList.remove('on'); }); }
-  } });
-  gsap.set(['#what', '#why'], { autoAlpha:0 });
-  tl.to('.hero-in', { y:-80, autoAlpha:0, duration:1 })
-    .to('.story-bg', { autoAlpha:0, duration:1 }, '<')
-    .to('#what', { autoAlpha:1, duration:.7 }, '<.5')
-    .fromTo('.what-copy > *', { y:40, autoAlpha:0 }, { y:0, autoAlpha:1, duration:.7, stagger:.15 }, '<.15')
-    .fromTo('.what-vm', { x:90, autoAlpha:0 }, { x:0, autoAlpha:1, duration:1, ease:'power3.out' }, '<')
-    .to({}, { duration:1.2 })
-    .addLabel('why')
-    .to('#what', { autoAlpha:0, duration:.6 })
-    .to('#why', { autoAlpha:1, duration:.7 }, '>-.3')
-    .to(wp, { v:wLi.length - .001, duration:4, ease:'none', onUpdate:() => { const i = Math.floor(wp.v); if (i !== wi) wGo(i); } })
-    .to({}, { duration:.6 });
-  st = tl.scrollTrigger;
+  $$('main .h2[data-s]').forEach(h => {
+    h.removeAttribute('data-s');
+    h.innerHTML = h.textContent.trim().split(/\s+/).map(w => `<span class="w"><span>${w}</span></span>`).join(' ');
+    const inner = $$('.w>span', h); gsap.set(inner, { yPercent:115 });
+    ScrollTrigger.create({ trigger:h, start:'top 88%', once:true, onEnter:() => gsap.to(inner, { yPercent:0, duration:1.1, ease:'expo.out', stagger:.07 }) });
+  });
+  $$('.vms-shot img, .pt-place img, .mc-detail-top img').forEach(img => gsap.fromTo(img, { scale:1.08 }, { scale:1, ease:'none', scrollTrigger:{ trigger:img, start:'top 95%', end:'top 45%', scrub:true } }));
+  /* toki.mn шиг zoom: хугацаагаар биш, scroll-ын байрлалаар (scrub). Орж ирэхдээ .88 → 1, гарахдаа 1 → .88.
+     Зөвхөн агуулга (.wrap) — арын дэвсгэр бүтэн; Программ хангамж жижгэрэхгүй */
+  if (matchMedia('(min-width:901px)').matches) {
+    const zin = { scale:.88, opacity:.4 }, full = { scale:1, opacity:1 };
+    $$('#partner, #products, #faq, #contact').forEach(sec => { const w = sec.querySelector(':scope > .wrap'); if (!w) return;
+      gsap.fromTo(w, zin, { ...full, ease:'none', scrollTrigger:{ trigger:sec, start:'top bottom', end:'top top', scrub:true } });
+      gsap.fromTo(w, full, { ...zin, ease:'none', immediateRender:false, scrollTrigger:{ trigger:sec, start:'bottom bottom', end:'bottom top', scrub:true } });
+    });
+    gsap.fromTo('.hero-in', full, { ...zin, ease:'none', immediateRender:false, scrollTrigger:{ trigger:'#home', start:'bottom bottom', end:'bottom top', scrub:true } });
+  }
   addEventListener('load', () => ScrollTrigger.refresh());
-  $$('a[href="#why"]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); const t = st.animation; scrollTo({ top:st.start + (t.labels.why + 1.2) / t.duration() * (st.end - st.start), behavior:'auto' }); }));
-} else document.documentElement.classList.add('nomo');
+}
+
+/* ---------- toki.mn шиг scroll (тэдний кодноос авсан зарчим) ----------
+   Touchpad: огт барихгүй — хөтчийн өөрийн CSS scroll-snap хуруу дагаж, инерцээр дараагийн хэсэгт зөөлөн суулгана.
+   Хулганы дугуй: нэг товшилт = нэг хэсэг (хөтчийн smooth scroll), гүйлгэлт дуустал (≤1.5с) дараагийн товшилтыг тоохгүй. */
+if (!RM && matchMedia('(min-width:901px)').matches) {
+  const snapYs = () => $$('.hero, .vms-snap, #partner, #products, #faq, #contact, .footer').map(e => Math.round(e.getBoundingClientRect().top + scrollY)).sort((a, b) => a - b);
+  let kind = 'touchpad', lastAt = -1e9, lockAt = null;
+  addEventListener('scrollend', () => { lockAt = null; });
+  addEventListener('wheel', e => {
+    if (e.ctrlKey || !e.deltaY || Math.abs(e.deltaX) > Math.abs(e.deltaY) || e.target.closest?.('.mc-list, textarea, select, .pt-pop')) return;
+    const now = e.timeStamp;
+    if (now - lastAt > 120) kind = e.deltaMode > 0 || Math.abs(e.deltaY) >= 50 ? 'mouse' : 'touchpad';   // шинэ хөдөлгөөний эхний event-ээр төхөөрөмжийг танина
+    lastAt = now;
+    if (kind !== 'mouse') return;
+    if (lockAt !== null && now - lockAt < 1500) { e.preventDefault(); return; }
+    const t = snapYs(), y = scrollY, vh = innerHeight, d = Math.sign(e.deltaY);
+    const next = t.find(v => v > y + 2), prev = [...t].reverse().find(v => v < y - 2);
+    if (d > 0 && (next === undefined || y + vh < next - 2)) return;   // дэлгэцээс өндөр агуулгыг ердийнхөөрөө гүйлгэнэ
+    if (d < 0 && prev === undefined) return;
+    const to = d > 0 ? next : Math.max(prev, y - vh);
+    e.preventDefault(); lockAt = now; scrollTo({ top:to, behavior:'smooth' });
+  }, { passive:false });
+}
+
+/* ---------- Тоон үзүүлэлт: харагдахад 0-ээс бодит утга хүртэл өсөж тоологдоно ---------- */
+$$('.kpis dd').forEach(d => {
+  const m = d.textContent.match(/^(\D*)([\d,.]+)(\D*)$/); if (!m || RM || !('IntersectionObserver' in window)) return;
+  const [, pre, num, suf] = m, n = parseFloat(num.replace(/,/g, '')), fmt = v => num.includes(',') ? v.toLocaleString('en-US') : String(v);
+  d.textContent = pre + '0' + suf;
+  new IntersectionObserver(([e], io) => {
+    if (!e.isIntersecting) return; io.disconnect();
+    const t0 = performance.now(), tick = t => { const k = Math.min(1, (t - t0) / 1800); d.textContent = pre + fmt(Math.round(n * (1 - Math.pow(1 - k, 3)))) + suf; if (k < 1) requestAnimationFrame(tick); };
+    requestAnimationFrame(tick);
+  }, { threshold:.6 }).observe(d);
+});
 
 /* ---------- Хамтрах: карт дарахад формын чиглэл сонгогдоно ---------- */
-$$('[data-dir]').forEach(a => a.addEventListener('click', () => { const r = $('#' + a.dataset.dir); if (r) { r.checked = true; r.closest('.field').classList.remove('invalid'); go(1); } }));
+const syncModel = () => { const buy = $('#orderForm').direction.value === 'buy', m = $('#model'); $('#modelField').hidden = !buy; m.disabled = !buy; if (!buy) { m.value = ''; $('#modelField').classList.remove('invalid'); } };
+$('#orderForm').addEventListener('change', e => { if (e.target.name === 'direction') syncModel(); });
+document.addEventListener('click', e => { const a = e.target.closest('[data-dir]'); if (!a) return; const r = $('#' + a.dataset.dir); if (r) { r.checked = true; r.closest('.field').classList.remove('invalid'); syncModel(); } });
+
+/* ---------- Хамтрах: Түрээсийн / Худалдан авах нөхцөл ---------- */
+/* картыг дарахад нөхцөл нь popover (modal dialog) болж гарч ирнэ; ✕, гадна дарах, Esc-ээр хаагдана */
+const pop = $('#ptPop'), popBody = $('#ptPopBody'); let popFrom = null;
+const fillPop = kind => { popBody.innerHTML = $('#tpl-' + kind).innerHTML; popBody.querySelector('h3').id = 'ptPopT'; pop.scrollTop = 0; };
+$$('[data-pt]').forEach(b => b.addEventListener('click', () => {
+  popFrom = b; fillPop(b.dataset.pt); b.setAttribute('aria-expanded', 'true'); pop.showModal();
+}));
+pop.addEventListener('close', () => { popFrom?.setAttribute('aria-expanded', 'false'); popFrom?.focus({ preventScroll:true }); });
+pop.addEventListener('click', e => {
+  const r = pop.getBoundingClientRect(), outside = e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+  const sw = e.target.closest('[data-switch]');
+  if (sw) { fillPop(sw.dataset.switch); pop.querySelector('.pt-x').focus(); return; }   // Түрээс ⇄ Худалдан авах нөхцөл хооронд шууд шилжинэ
+  if (outside || e.target.closest('[data-close], .terms-cta')) pop.close();   // .terms-cta: хаагаад захиалгын форм руу очно
+});
 
 /* ---------- FAQ (accordion): бүгд хаалттай; утсан дээр эхний 5 ---------- */
 const FAQ = [...document.querySelectorAll('script[type="application/ld+json"]')].flatMap(s => { try { return JSON.parse(s.textContent).mainEntity || []; } catch(e){ return []; } }).map(q => [q.name, q.acceptedAnswer.text]);
@@ -690,33 +858,13 @@ form.city.addEventListener('change', () => { // УБ бол дүүрэг сон�
   $('#distLbl').textContent = ub ? 'Дүүрэг' : 'Сум';
   $('#distLbl').htmlFor = ub ? 'dist' : 'sum';
 });
-/* ---------- чат шиг форм: нэг удаад нэг асуулт ---------- */
-const steps = $$('.qstep', form), total = steps.length; let qi = 0, capDone = false;
-const checks = [() => mark('dir', !!form.direction.value), () => mark('name', form.fullName.value.trim().length > 1), () => mark('phone', /^\d{8}$/.test(form.phone.value)), () => [mark('loc', !!form.city.value), mark('dist', !ubOn() || !!$('#dist').value)].every(Boolean)];
-const renderCaptcha = () => { // Turnstile-ийг сүүлийн алхам харагдахад л зурна (нуугдсан хэсэгт өргөн нь 0 болдог)
-  if (capDone) return;
-  const t = () => { if (!window.turnstile) return false; window.turnstile.render('#cfBox', { sitekey:TURNSTILE_SITE_KEY, size:'flexible', callback:captchaOk }); capDone = true; return true; };
-  if (!t()) { const iv = setInterval(() => { if (t()) clearInterval(iv); }, 300); setTimeout(() => clearInterval(iv), 10000); }
-};
-const go = (i, focus = true) => {
-  qi = i; steps.forEach((st, k) => { st.hidden = k !== i; });
-  $('#qBar').style.width = (i + 1) / total * 100 + '%'; $('#qCount').textContent = `${i + 1} / ${total}`; $('.q-back').hidden = i === 0;
-  if (i === total - 1) renderCaptcha();
-  if (focus) steps[i].querySelector('input:not([type=radio]):not([hidden]),select:not([disabled])')?.focus();
-};
-const next = () => { if (checks[qi] && !checks[qi]()) { steps[qi].querySelector('.invalid input,.invalid select')?.focus(); return; } go(qi + 1); };
-$$('.q-next').forEach(b => b.addEventListener('click', next));
-$('.q-back').addEventListener('click', () => go(qi - 1));
-form.addEventListener('keydown', e => { if (e.key === 'Enter' && qi < total - 1 && e.target.tagName !== 'BUTTON') { e.preventDefault(); next(); } });
-$$('.chip label').forEach(l => l.addEventListener('click', () => setTimeout(() => { if (form.direction.value && qi === 0) go(1); }, 200))); // чиглэл сонгоход дараагийн асуулт руу
 form.addEventListener('submit', async e => {
   e.preventDefault();
   $('#formError').classList.remove('show');
-  const bad = checks.map(c => c()).indexOf(false);
-  if (bad > -1) { go(bad); return; }
-  if (!mark('captcha', !!form['cf-turnstile-response']?.value)) return;
+  const ok = [mark('dir', !!form.direction.value), mark('model', form.direction.value !== 'buy' || !!form.model.value), mark('name', form.fullName.value.trim().length > 1), mark('phone', /^\d{8}$/.test(form.phone.value)), mark('loc', !!form.city.value), mark('dist', !ubOn() || !!$('#dist').value), mark('captcha', !!form['cf-turnstile-response']?.value)].every(Boolean);
+  if (!ok) { form.querySelector('.invalid input,.invalid select')?.focus(); return; }
   const btn = form.querySelector('.send'); btn.disabled = true; btn.firstChild.textContent = 'Илгээж байна ';
-  const data = Object.fromEntries(new FormData(form)); data.page = location.href; data.sentAt = new Date().toISOString();
+  const data = Object.fromEntries(new FormData(form)); data.to = FORM_TO; data.cc = FORM_CC; data.page = location.href; data.sentAt = new Date().toISOString();
   try {
     if (FORM_ENDPOINT) {
       const res = await fetch(FORM_ENDPOINT, { method:'POST', headers:{ 'Content-Type':'application/json', 'Accept':'application/json' }, body: JSON.stringify(data) });
@@ -738,45 +886,37 @@ form.addEventListener('change', e => e.target.closest('.field')?.classList.remov
 form.phone.addEventListener('input', e => e.target.value = e.target.value.replace(/\D/g, '').replace(/^976(?=\d{8})/, '').slice(0, 8)); // +976 / 8811-2233 paste-ийг 8 оронтой болгоно
 
 /* ---------- Бүтээгдэхүүн: каталогийн мэдээлэл (Magic Tech Mongolia LLC, ALL Machine Catalogy) ---------- */
-const MC_CATS = ['Хүнс, ундаа', 'Кофе, ундаа', 'Зайрмаг', 'Бэлэн хоол'];
 const WATER = 'Цэвэр усны шүүлтүүртэй төвийн шугамд холбох, баллонтой ус байршуулах';
 const MC = [
-  { c:0, code:'MTM-S-110', kind:'Хүнс, ундааны автомат', img:'s110', r:[['Багтаамж','300 гаруй бүтээгдэхүүн'],['Хөргөлт','-10…+35°C'],['Дэлгэц','21,5 инч'],['Үйлдлийн систем','Android/Linux'],['Цахилгаан','220V/50Hz, 1500W'],['Холболт','WiFi / 4G / LAN'],['Хэмжээ','1000×1800×1080 мм']] },
-  { c:0, code:'MTM-S-210 / 210P', kind:'Хүнс, ундааны автомат', img:'s210', r:[['Багтаамж','400 гаруй бүтээгдэхүүн'],['Хөргөлт','-10…+35°C'],['Дэлгэц','21,5 инч'],['Үйлдлийн систем','Android/Linux'],['Цахилгаан','220V/50Hz, 1500W'],['Холболт','WiFi / 4G / LAN'],['Хэмжээ','1300×1800×888 мм']], n:'210P загвар 2–3 бүтээгдэхүүнийг нэг дор худалдан авах боломжтой багцлах шийдэлтэй тул худалдан авалтын хугацааг хэмнэнэ.' },
-  { c:0, code:'MTM-S-310 / 310P', kind:'Хүнс, ундааны автомат', img:'s310', r:[['Багтаамж','600 гаруй бүтээгдэхүүн'],['Хөргөлт','-10…+35°C'],['Дэлгэц','21,5 инч'],['Үйлдлийн систем','Android/Linux'],['Цахилгаан','220V/50Hz, 1500W'],['Холболт','WiFi / 4G / LAN'],['Хэмжээ S-310','1800×1800×890 мм'],['Хэмжээ S-310P','1937×1800×937 мм']], n:'310P загвар 2–3 бүтээгдэхүүнийг нэг дор худалдан авах боломжтой багцлах шийдэлтэй тул худалдан авалтын хугацааг хэмнэнэ.' },
-  { c:1, code:'MTM-J-500', kind:'Үрийн кофе, халуун ундааны автомат', img:'j500', r:[['Бүтээгдэхүүн','20 гаруй нэр төрлийн үрийн кофе, халуун ундаа'],['Багтаамж','Нэг цэнэглэлтээр 250 аяга'],['Усан хангамж',WATER],['Дэлгэц','21 инч'],['Үйлдлийн систем','Android/Linux'],['Цахилгаан','220V 50/60Hz, 2700W'],['Холболт','WiFi / 4G / LAN'],['Хэмжээ','420×800×660 мм, 60 кг']], n:'Түүхий эдийг «Улаанбаатар кофе калчур» ХХК-ийн үйлдвэр тусгай захиалгаар үйлдвэрлэдэг.' },
-  { c:1, code:'MTM-J-28', kind:'Үрийн кофе, халуун ундааны автомат', img:'j28', r:[['Бүтээгдэхүүн','10 гаруй нэр төрлийн үрийн кофе, халуун ундаа'],['Багтаамж','Нэг цэнэглэлтээр 100 аяга'],['Усан хангамж',WATER],['Дэлгэц','5 инч'],['Үйлдлийн систем','Android/Linux'],['Цахилгаан','220V 50/60Hz, 2700W'],['Холболт','WiFi / 4G / LAN'],['Жин','60 кг']] },
-  { c:1, code:'MTM-P-200', kind:'Үрийн кофены автомат', img:'p200', r:[['Бүтээгдэхүүн','10 гаруй нэр төрлийн үрийн кофе'],['Усан хангамж',WATER],['Дэлгэц','32 инч'],['Үйлдлийн систем','Android'],['Цахилгаан','220V 50/60Hz, 2000W'],['Холболт','WiFi / 4G / LAN'],['Хэмжээ','1800×1740×2350 мм, 1000 кг']] },
-  { c:1, code:'MTM-D-100', kind:'Халуун, хүйтэн ууx бүтээгдэхүүний автомат', img:'d100', r:[['Бүтээгдэхүүн','5 цорготой автомат машин'],['Дэлгэц','32 инч'],['Үйлдлийн систем','Автомат'],['Цэвэр жин','34 кг'],['Цахилгаан','220V/50Hz'],['Усан хангамж',WATER]], n:'Түүхий эдийг «МИЛКО» ХХК-ийн үйлдвэр тусгай захиалгаар үйлдвэрлэдэг.' },
-  { c:2, code:'MTM-S-60', kind:'', img:'s60', r:[['Бүтээгдэхүүн','59 төрлийн амттай зөөлөн зайрмаг'],['Гаргах хугацаа','Нэг бүтээгдэхүүн 25 сек'],['Усан хангамж',WATER],['Дэлгэц','32 инч'],['Үйлдлийн систем','Android'],['Цахилгаан','220V 50/60Hz, 2000W'],['Холболт','WiFi / 4G / LAN'],['Хэмжээ','960×960×2230 мм, 1000 кг']], n:'Шингэн болон хуурай түүхий эдийг «АЙСМАРК» ХХК-ийн үйлдвэр тусгай захиалгаар үйлдвэрлэдэг.' },
-  { c:2, code:'MTM-T-FMX', kind:'Зөөлөн зайрмагны автомат', img:'tfmx', r:[['Хүчин чадал (жижиг)','1 цагт 300 зайрмаг'],['Хүчин чадал (том)','1 цагт 800 зайрмаг'],['Үйлдлийн систем','Автомат'],['Хэмжээ, жин (жижиг)','552×652×955 мм, 127 кг'],['Хэмжээ, жин (том)','553×654×1474 мм, 170 кг'],['Цахилгаан','220V/50Hz'],['Усан хангамж',WATER]], n:'Хуурай түүхий эдийг «АЙСМАРК» ХХК-ийн үйлдвэр тусгай захиалгаар үйлдвэрлэдэг.' },
-  { c:2, code:'MTM-T-CFM', kind:'Хөлдөөсөн бүтээгдэхүүний автомат', img:'tcfm', r:[['Багтаамж','300 зайрмаг'],['Хөргөлт','-23…-12°C'],['Дэлгэц','21,5 инч'],['Үйлдлийн систем','Android/Linux'],['Цахилгаан','220V/50Hz, 1500W'],['Холболт','WiFi / 4G / LAN'],['Хэмжээ','1960×1420×950 мм'],['Зориулалт','Мах, хиам, зайрмаг зэрэг хөлдөөсөн бүтээгдэхүүн']] },
+  { c:0, code:'MTM-S-110', kind:'Хүнс, ундааны автомат', img:'s110', p:[['', '12,000,000 ₮']], r:[['Багтаамж','300 гаруй бүтээгдэхүүн'],['Хөргөлт','-10…+35°C'],['Дэлгэц','21,5 инч'],['Үйлдлийн систем','Android/Linux'],['Цахилгаан','220V/50Hz, 1500W'],['Холболт','WiFi / 4G / LAN'],['Хэмжээ','1000×1800×1080 мм']] },
+  { c:0, code:'MTM-S-210 / 210P', kind:'Хүнс, ундааны автомат', img:'s210', p:[['MTM-S-210', '17,000,000 ₮'], ['MTM-S-210P', '18,000,000 ₮']], r:[['Багтаамж','400 гаруй бүтээгдэхүүн'],['Хөргөлт','-10…+35°C'],['Дэлгэц','21,5 инч'],['Үйлдлийн систем','Android/Linux'],['Цахилгаан','220V/50Hz, 1500W'],['Холболт','WiFi / 4G / LAN'],['Хэмжээ','1300×1800×888 мм']], n:'210P загвар 2–3 бүтээгдэхүүнийг нэг дор худалдан авах боломжтой багцлах шийдэлтэй тул худалдан авалтын хугацааг хэмнэнэ.' },
+  { c:0, code:'MTM-S-310 / 310P', kind:'Хүнс, ундааны автомат', img:'s310', p:[['MTM-S-310', '22,000,000 ₮'], ['MTM-S-310P', '23,000,000 ₮']], r:[['Багтаамж','600 гаруй бүтээгдэхүүн'],['Хөргөлт','-10…+35°C'],['Дэлгэц','21,5 инч'],['Үйлдлийн систем','Android/Linux'],['Цахилгаан','220V/50Hz, 1500W'],['Холболт','WiFi / 4G / LAN'],['Хэмжээ S-310','1800×1800×890 мм'],['Хэмжээ S-310P','1937×1800×937 мм']], n:'310P загвар 2–3 бүтээгдэхүүнийг нэг дор худалдан авах боломжтой багцлах шийдэлтэй тул худалдан авалтын хугацааг хэмнэнэ.' },
   { c:3, code:'MTM-C-100', kind:'', h:[['therm','Халаах систем','65–90°C'],['clock','Халаах хугацаа','30–120 сек']], img:'c100', r:[['Багтаамж','56–105 өдрийн хоол'],['Хөргөлт','-10…+35°C'],['Дэлгэц','21,5 инч'],['Үйлдлийн систем','Android/Linux'],['Цахилгаан','220V/50Hz, 3000W'],['Холболт','WiFi / 4G / LAN'],['Хэмжээ','1940×1710×991 мм']] }
 ];
 const MC_ICO = [['snow', 'Хөргөлт'], ['touch', 'Мэдрэгч дэлгэц'], ['wifi', 'Үнэгүй WiFi']]; // PDF-ийн нүүр хуудсан дээрх дүрс
 (() => {
-  const cats = $('#mcCats'), list = $('#mcList'), detail = $('#mcDetail');
+  const list = $('#mcList'), detail = $('#mcDetail');
   let cur = -1;
   const items = () => [...list.children];
-  const body = m => `<div class="mc-detail-top"><img src="img/machines/${m.img}.webp" alt=""><div><h3>${m.code}</h3>${m.kind ? `<p class="mc-kind">${m.kind}</p>` : ''}</div></div>
+  const price = m => m.p ? `<div class="mc-price">${m.p.map(([n, v]) => `<div>${n ? `<small>${n}</small>` : '<small>Худалдах үнэ</small>'}<b>${v}</b></div>`).join('')}</div>` : '<a class="mc-ask" href="#contact">Үнэ: лавлана уу</a>';
+  const body = m => `<div class="mc-detail-top"><img src="img/machines/${m.img}.webp" alt=""><div><h3>${m.code}</h3>${m.kind ? `<p class="mc-kind">${m.kind}</p>` : ''}${price(m)}</div></div>
     <div class="mc-ico">${MC_ICO.map(([f, t]) => `<img src="img/icons/${f}.webp" alt="${t}" title="${t}">`).join('')}</div>
     ${m.h ? `<div class="mc-heat">${m.h.map(([f, k, v]) => `<div><img src="img/icons/${f}.webp" alt=""><span>${k}<b>${v}</b></span></div>`).join('')}</div>` : ''}
-    <dl class="mc-specs">${m.r.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>${m.n ? `<p class="mc-note">${m.n}</p>` : ''}`;
-  const markCat = c => [...cats.children].forEach((b, i) => b.setAttribute('aria-pressed', i === c));
+    <dl class="mc-specs">${m.r.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>${m.n ? `<p class="mc-note">${m.n}</p>` : ''}
+    <a class="btn btn--solid mc-cta" href="#contact" data-dir="d4">Худалдан авах хүсэлт өгөх <i class="ph-bold ph-arrow-right" aria-hidden="true"></i></a>`;
   const pick = (i, scroll) => { // машин сонгоход баруун талд үзүүлэлт нь гарна
     i = Math.max(0, Math.min(MC.length - 1, i)); cur = i;
     items().forEach((b, k) => { b.setAttribute('aria-selected', k === i); b.tabIndex = k === i ? 0 : -1; });
-    detail.innerHTML = body(MC[i]); markCat(MC[i].c);
+    [...detail.children].forEach((d, k) => { d.classList.toggle('on', k === i); d.toggleAttribute('inert', k !== i); d.setAttribute('aria-hidden', k !== i); });
     if (scroll) { const t = items()[i]; list.scrollTo({ top: t.offsetTop - 2, left: t.offsetLeft - 2, behavior: RM ? 'auto' : 'smooth' }); }
   };
-  list.innerHTML = MC.map((m, i) => `<button type="button" class="mc-item" role="option" data-i="${i}" aria-selected="false" tabindex="-1"><img src="img/machines/${m.img}.webp" alt="" loading="lazy"><span><b>${m.code}</b>${m.kind ? `<small>${m.kind}</small>` : ''}</span></button>`).join('');
-  cats.innerHTML = MC_CATS.map((n, i) => `<button type="button" data-c="${i}" aria-pressed="false">${n}</button>`).join('');
-  cats.addEventListener('click', e => { const b = e.target.closest('[data-c]'); if (b) pick(MC.findIndex(m => m.c === +b.dataset.c), true); });
+  list.innerHTML = MC.map((m, i) => `<button type="button" class="mc-item" role="option" data-i="${i}" aria-selected="false" tabindex="-1"><img src="img/machines/${m.img}.webp" alt="" loading="lazy"><span><b>${m.code}</b>${m.kind ? `<small>${m.kind}</small>` : ''}${m.p ? `<small class="mc-lp">${m.p[0][1]}${m.p.length > 1 ? '-аас' : ''}</small>` : ''}</span></button>`).join('');
   list.addEventListener('click', e => { const b = e.target.closest('.mc-item'); if (b) pick(+b.dataset.i, false); });
   list.addEventListener('keydown', e => {
     const d = { ArrowDown:1, ArrowRight:1, ArrowUp:-1, ArrowLeft:-1 }[e.key];
     if (d || e.key === 'Home' || e.key === 'End') { e.preventDefault(); pick(e.key === 'Home' ? 0 : e.key === 'End' ? MC.length - 1 : cur + d, true); items()[cur].focus({ preventScroll:true }); }
   });
+  detail.innerHTML = MC.map(m => `<div class="mc-pane">${body(m)}</div>`).join(''); // бүгдийг нэг дор зурж, сонгосныг л харуулна
   pick(0, false);
 })();
 });
