@@ -216,7 +216,13 @@ img{max-width:100%}
 .mc-specs dt{color:var(--ink-2)}
 .mc-specs dd{font-weight:500}
 .mc-note{font-size:13px;line-height:1.55;color:var(--ink-2)}
-.mc-cta{display:none}
+.mc-buy{display:flex;flex-wrap:wrap;align-items:flex-end;gap:var(--sp-3) var(--sp-5);margin-top:var(--sp-3)}
+.mc-buy .mc-price{margin-top:0}
+.mc-acts{display:flex;gap:10px}
+.mc-cart{width:48px;height:48px;border-radius:12px;display:grid;place-items:center;font-size:22px;transition:background .2s,color .2s,transform .15s}
+.mc-cart{background:#26242b;color:#fff;text-decoration:none}
+.mc-cart:hover{background:var(--brand)}
+.mc-cart:active{transform:scale(.94)}
 
 
 /* ---------- ХАМТРАХ ---------- */
@@ -406,7 +412,7 @@ textarea.big{height:auto;min-height:64px;padding:16px 22px;resize:vertical;line-
   .mc-detail-top img{width:auto;max-width:100%;height:auto;max-height:240px}
   .mc-price,.mc-ico{justify-content:center}
   .mc-ico img,.mc-heat img{mix-blend-mode:multiply} /* дүрсний цагаан дэвсгэр нил карт дээр хайрцаг болж харагдахгүй */
-  .mc-cta{display:flex;justify-content:center;margin-top:var(--sp-2)}
+  .mc-buy{justify-content:center}
   :root{--nav-h:64px}
   .links,.nav .btn{display:none}
   .burger{display:grid;justify-self:end}
@@ -928,11 +934,10 @@ const MC_ICO = [['snow', 'Хөргөлт'], ['touch', 'Мэдрэгч дэлгэ
   let cur = -1;
   const items = () => [...list.children];
   const price = m => m.p ? `<dl class="mc-price">${m.p.map(([n, v]) => `<div><dt>${n}</dt><dd>${v}</dd></div>`).join('')}</dl>` : '';
-  const body = m => `<div class="mc-detail-top"><img src="img/machines/${m.img}.webp" alt=""><div><h3>${m.code}</h3>${m.kind ? `<p class="mc-kind">${m.kind}</p>` : ''}${price(m)}</div></div>
+  const body = m => `<div class="mc-detail-top"><img src="img/machines/${m.img}.webp" alt=""><div><h3>${m.code}</h3>${m.kind ? `<p class="mc-kind">${m.kind}</p>` : ''}<div class="mc-buy">${price(m)}<div class="mc-acts"><a class="mc-cart" href="#contact" data-model="${m.code}" aria-label="${m.code} захиалах"><i class="ph ph-shopping-cart-simple" aria-hidden="true"></i></a></div></div></div></div>
     <div class="mc-ico">${MC_ICO.map(([f, t]) => `<img src="img/icons/${f}.webp" alt="${t}" title="${t}">`).join('')}</div>
     ${m.h ? `<div class="mc-heat">${m.h.map(([f, k, v]) => `<div><img src="img/icons/${f}.webp" alt=""><span>${k}<b>${v}</b></span></div>`).join('')}</div>` : ''}
-    <dl class="mc-specs">${m.r.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>${m.n ? `<p class="mc-note">${m.n}</p>` : ''}
-    <a class="btn btn--solid mc-cta" href="#contact">Захиалга өгөх <i class="ph-bold ph-arrow-right" aria-hidden="true"></i></a>`;
+    <dl class="mc-specs">${m.r.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>${m.n ? `<p class="mc-note">${m.n}</p>` : ''}`;
   const pick = (i, scroll) => { // машин сонгоход баруун талд үзүүлэлт нь гарна
     i = Math.max(0, Math.min(MC.length - 1, i)); cur = i;
     items().forEach((b, k) => { b.setAttribute('aria-selected', k === i); b.tabIndex = k === i ? 0 : -1; });
@@ -941,6 +946,10 @@ const MC_ICO = [['snow', 'Хөргөлт'], ['touch', 'Мэдрэгч дэлгэ
   };
   list.innerHTML = MC.map((m, i) => `<button type="button" class="mc-item" role="option" data-i="${i}" aria-selected="false" tabindex="-1"><img src="img/machines/${m.img}.webp" alt="" loading="lazy"><span><b>${m.code}</b>${m.kind ? `<small>${m.kind}</small>` : ''}${m.p ? `<small class="mc-lp">${m.p[m.p.length - 1][1]}${m.p.length > 1 ? '-аас' : ''}</small>` : ''}</span></button>`).join('');
   list.addEventListener('click', e => { const b = e.target.closest('.mc-item'); if (b) pick(+b.dataset.i, false); });
+  detail.addEventListener('click', e => {
+    const cart = e.target.closest('.mc-cart');
+    if (cart) { const n = $('#note'), line = `Сонирхож буй машин: ${cart.dataset.model}`; if (!n.value.includes(line)) n.value = n.value ? `${line}\n${n.value}` : line; }   // href="#contact" доош гулсуулна
+  });
   list.addEventListener('keydown', e => {
     const d = { ArrowDown:1, ArrowRight:1, ArrowUp:-1, ArrowLeft:-1 }[e.key];
     if (d || e.key === 'Home' || e.key === 'End') { e.preventDefault(); pick(e.key === 'Home' ? 0 : e.key === 'End' ? MC.length - 1 : cur + d, true); items()[cur].focus({ preventScroll:true }); }
