@@ -53,6 +53,7 @@
   --display:"Manrope",system-ui,sans-serif;
 }
 *{box-sizing:border-box;margin:0;padding:0}
+b,strong{font-weight:600} /* анхдагч bold (700) хэт хүнд — PSD-д ихэнх бичиг Regular */
 html{-webkit-text-size-adjust:100%;scroll-padding-top:var(--nav-h)}
 @media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 body{font-family:var(--sans);font-size:16px;line-height:1.6;color:var(--ink);background:var(--white);-webkit-font-smoothing:antialiased;overflow-x:hidden}
@@ -65,14 +66,14 @@ img{max-width:100%}
 .sec{padding:var(--sec) 0}
 .rule{padding-top:0}
 .rule>.wrap{padding-top:var(--sec);border-top:1px solid var(--line)}
-.h2{font-size:clamp(28px,min(4.6vw,7.5svh),60px);font-weight:700;line-height:1.08;letter-spacing:-.04em;text-wrap:balance;text-align:center}
+.h2{font-size:clamp(28px,min(4.6vw,7.5svh),60px);font-weight:600;line-height:1.08;letter-spacing:-.04em;text-wrap:balance;text-align:center}
 :focus-visible{outline:3px solid var(--purple);outline-offset:3px}
 .hero :focus-visible,.footer :focus-visible{outline-color:#fff}
 .w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.1em}
 .w>span{display:inline-block}
 .skip{position:absolute;left:12px;top:-64px;z-index:100;background:var(--deep);color:#fff;padding:var(--sp-3) var(--sp-4);border-radius:var(--r-s);text-decoration:none;font-weight:700}
 .skip:focus{top:12px}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:var(--sp-2);height:52px;padding:0 var(--sp-6);border-radius:var(--pill);font-weight:700;font-size:16px;text-decoration:none;transition:background .3s,color .3s,transform .2s}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:var(--sp-2);height:52px;padding:0 var(--sp-6);border-radius:var(--pill);font-weight:600;font-size:16px;text-decoration:none;transition:background .3s,color .3s,transform .2s}
 .btn:active{transform:scale(.98)}
 .btn--solid{background:var(--accent);color:#fff}
 .btn--solid:hover{background:var(--deep)}
@@ -106,6 +107,7 @@ img{max-width:100%}
 .hero-h1 b{display:block;font-weight:900}
 .hero-h1 span:not(.vh){display:block}
 .hero-tag{display:grid;gap:2px;margin-top:var(--sp-3);font-family:"Montserrat",var(--sans);font-style:italic;line-height:1.05}
+.hero-copy{text-shadow:0 2px 18px rgba(52,8,110,.45),0 1px 2px rgba(52,8,110,.25)} /* градиентын цайвар зүүн доод буланд шар/цагаан бичиг уншигдахгүй байсан (2:1) */
 .hero-tag em{font-size:clamp(20px,2.2vw,32px);font-weight:300}
 .hero-tag b{font-size:clamp(20px,2.2vw,32px);font-weight:700;color:#FED417}
 .hero-vm{position:relative;justify-self:center;width:min(100%,432px)}
@@ -166,18 +168,18 @@ img{max-width:100%}
 .mc-item:hover{background:var(--lav)}
 .mc-item[aria-selected=true]{background:var(--lav);box-shadow:inset 0 0 0 2px var(--brand)}
 .mc-item img{display:block;width:64px;height:80px;object-fit:contain}
-.mc-item b{display:block;font-size:16px;font-weight:700;line-height:1.25}
+.mc-item b{display:block;font-size:16px;font-weight:500;line-height:1.25}
 .mc-item small{display:block;font-size:14px;line-height:1.3;color:var(--ink-2)}
 .mc-detail{display:grid;align-content:start;min-height:0;padding-left:var(--sp-6);border-left:1px solid var(--line)}
 .mc-detail-top{display:grid;grid-template-columns:minmax(0,200px) minmax(0,1fr);gap:var(--sp-5);align-items:center}
 .mc-detail-top img{display:block;width:100%;max-height:calc(25svh / var(--z,1));object-fit:contain}
-.mc-detail h3{font-size:clamp(24px,2.6vw,34px);font-weight:700;line-height:1.1;letter-spacing:-.03em}
+.mc-detail h3{font-size:clamp(24px,2.6vw,34px);font-weight:600;line-height:1.1;letter-spacing:-.03em}
 .mc-price{display:flex;flex-wrap:wrap;gap:var(--sp-2) var(--sp-5);margin-top:var(--sp-3)}
 .mc-price div{display:grid}
 .mc-price small{font-size:13px;color:var(--ink-2)}
 .mc-price b{font-size:clamp(20px,2.2vw,26px);font-weight:700;letter-spacing:-.02em;color:var(--brand);font-variant-numeric:tabular-nums}
 .mc-ask{display:inline-block;margin-top:var(--sp-3);font-weight:600;color:var(--brand);text-decoration:underline;text-underline-offset:4px}
-.mc-item .mc-lp{margin-top:2px;font-weight:700;color:var(--brand)}
+.mc-item .mc-lp{margin-top:2px;font-weight:600;color:var(--brand)}
 .mc-kind{margin-top:var(--sp-2);color:var(--ink-2)}
 .mc-ico,.mc-heat{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-3) var(--sp-5)}
 .mc-ico img,.mc-heat img{display:block;height:34px;width:auto}
@@ -185,7 +187,7 @@ img{max-width:100%}
 .mc-heat b{display:block;color:var(--ink);font-size:14px}
 .mc-specs div{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:var(--sp-3);padding:var(--sp-2) 0;font-size:14px;line-height:1.4;border-top:1px solid var(--line)}
 .mc-specs dt{color:var(--ink-2)}
-.mc-specs dd{font-weight:700}
+.mc-specs dd{font-weight:500}
 .mc-note{font-size:13px;line-height:1.55;color:var(--ink-2)}
 .mc-cta{display:none}
 
@@ -193,7 +195,7 @@ img{max-width:100%}
 /* ---------- ХАМТРАХ ---------- */
 .pt{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--sp-4);margin-top:var(--sp-5)}
 .pt-place{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:var(--sp-6);align-items:center;padding:var(--sp-4) clamp(24px,3.4vw,48px);border-radius:var(--r-l);background:var(--tint);overflow:hidden}
-.pt-place h3{font-size:clamp(24px,3vw,44px);font-weight:700;line-height:1.1;letter-spacing:-.03em}
+.pt-place h3{font-size:clamp(24px,3vw,44px);font-weight:600;line-height:1.1;letter-spacing:-.03em}
 .pt-place p{margin-top:var(--sp-3);font-size:clamp(16px,1.5vw,21px);color:var(--ink-2);max-width:28ch}
 .pt-place img{display:block;width:100%;height:auto;max-height:calc(27svh / var(--z,1));object-fit:contain;mix-blend-mode:multiply}
 .pt-card{display:grid;gap:var(--sp-5);align-content:space-between;min-height:calc(16svh / var(--z,1));padding:var(--sp-4) var(--sp-5);border-radius:var(--r-l);background:var(--tint);text-decoration:none;transition:background .3s,transform .3s var(--ease)}
@@ -201,7 +203,7 @@ img{max-width:100%}
 .pt-card[aria-expanded=true]{background:#fff;box-shadow:inset 0 0 0 2px var(--accent)}
 .pt-card[aria-expanded=true] b i{transform:rotate(90deg)}
 /* Түрээсийн / Худалдан авах нөхцөл: дэлгэцийн голд гарч ирэх popover (native dialog) */
-.pt-pop{margin:auto;width:min(1040px,calc(100vw - 32px));max-height:min(86svh,820px);padding:clamp(24px,4vw,48px);border:0;border-radius:var(--r-l);background:#fff;color:var(--ink);box-shadow:0 40px 100px -30px rgba(40,13,56,.55);overflow:auto;overscroll-behavior:contain}
+.pt-pop{margin:auto;width:min(1040px,calc(100vw - 32px));max-height:min(92svh,900px);padding:clamp(24px,3vw,40px);border:0;border-radius:var(--r-l);background:#fff;color:var(--ink);box-shadow:0 40px 100px -30px rgba(40,13,56,.55);overflow:auto;overscroll-behavior:contain}
 .pt-pop::backdrop{background:rgba(40,13,56,.45);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
 .pt-pop[open]{animation:popIn .45s var(--ease) both}
 .pt-pop[open]::backdrop{animation:popFade .3s ease both}
@@ -210,39 +212,41 @@ img{max-width:100%}
 .pt-x{position:sticky;top:0;z-index:1;float:right;margin:calc(-1 * var(--sp-2)) calc(-1 * var(--sp-2)) 0 var(--sp-3);width:44px;height:44px;border-radius:50%;background:var(--tint);display:grid;place-items:center;font-size:20px;transition:background .2s}
 .pt-x:hover{background:#E9D8FB}
 html:has(.pt-pop[open]){overflow:hidden}
-.terms h3{font-size:clamp(24px,3vw,36px);font-weight:700;line-height:1.1;letter-spacing:-.03em}
+.pt-grab{display:none} /* bottom sheet-ийн бариул: зөвхөн утсан дээр */
+.terms h3{font-size:clamp(24px,3vw,36px);font-weight:600;line-height:1.1;letter-spacing:-.03em}
 .terms-price{width:100%;border-collapse:collapse}
 .terms-price th,.terms-price td{padding:var(--sp-3) 0;border-top:1px solid var(--line);font-size:15px;text-align:left}
-.terms-price td{font-weight:700;text-align:right;font-variant-numeric:tabular-nums}
+.terms-price td{font-weight:600;text-align:right;font-variant-numeric:tabular-nums}
 .terms-lede{margin-top:var(--sp-2);max-width:62ch;font-size:16px;line-height:1.55;color:var(--ink-2)}
-.terms-foot{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-3) var(--sp-5);margin-top:var(--sp-6);padding-top:var(--sp-5);border-top:1px solid var(--line)}
-.terms-switch{font-weight:600;color:var(--brand);text-decoration:underline;text-underline-offset:4px}
 /* Нөхцөл: алхам алхмаар (timeline) + давуу талын картууд */
-.terms-sub{margin-top:var(--sp-6);font-size:15px;font-weight:700;color:var(--brand)}
+.terms-sub{margin-top:var(--sp-5);font-size:15px;font-weight:500;color:var(--brand)}
 .terms-steps{counter-reset:st;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--sp-5);margin-top:var(--sp-4);list-style:none}
 .terms-steps li{counter-increment:st;position:relative;display:grid;align-content:start;gap:var(--sp-2);animation:stepIn .5s var(--ease) both;animation-delay:calc(var(--i,0) * 90ms + 150ms)}
 .terms-steps li::before{content:counter(st);position:relative;z-index:1;width:40px;height:40px;border-radius:50%;background:var(--brand);color:#fff;display:grid;place-items:center;font-weight:700;font-size:17px;box-shadow:0 0 0 6px #fff}
 .terms-steps li:not(:last-child)::after{content:"";position:absolute;top:20px;left:40px;right:calc(-1 * var(--sp-5));height:2px;background:linear-gradient(90deg,var(--brand),#E2CFF7)} /* алхмуудыг холбох шугам */
 .terms-steps b{margin-top:var(--sp-2);font-size:17px;line-height:1.25;letter-spacing:-.01em}
 .terms-steps p{font-size:14.5px;line-height:1.5;color:var(--ink-2)}
+.terms-steps p strong{font-weight:600;color:var(--brand);white-space:nowrap} /* гол тоо, нөхцлийг онцлох; "50,000 ₮" хоёр мөрөнд тасрахгүй */
 @keyframes stepIn{from{opacity:0;transform:translateY(14px)}}
+.terms-chips{display:flex;flex-wrap:wrap;gap:var(--sp-2);margin-top:var(--sp-4);list-style:none}
+.terms-chips li{padding:8px 14px;border-radius:var(--pill);background:var(--lav);font-size:14px;font-weight:600;color:var(--brand);white-space:nowrap}
 .terms-benefits{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--sp-3);margin-top:var(--sp-4);list-style:none}
-.terms-benefits li{display:grid;align-content:start;gap:var(--sp-2);padding:var(--sp-5);border-radius:var(--r-m);background:var(--tint)}
-.terms-benefits i{width:44px;height:44px;border-radius:var(--r-s);background:#fff;color:var(--brand);display:grid;place-items:center;font-size:22px}
-.terms-benefits b{margin-top:var(--sp-1);font-size:16px;line-height:1.3}
+.terms-benefits li{display:grid;grid-template-columns:44px minmax(0,1fr);align-content:start;gap:var(--sp-1) var(--sp-4);padding:var(--sp-4);border-radius:var(--r-m);background:var(--tint)} /* намхан: дүрс зүүн, бичиг баруун */
+.terms-benefits i{grid-row:span 2;width:44px;height:44px;border-radius:var(--r-s);background:#fff;color:var(--brand);display:grid;place-items:center;font-size:22px}
+.terms-benefits b{font-size:16px;line-height:1.3}
 .terms-benefits p{font-size:14.5px;line-height:1.5;color:var(--ink-2)}
 .pt-card:hover{background:#fff;box-shadow:inset 0 0 0 2px var(--accent);transform:translateY(-3px)}
 .pt-card>i{width:56px;height:56px;border-radius:var(--r-m);background:#fff;color:var(--logo);display:grid;place-items:center;font-size:28px}
-.pt-card b{display:flex;align-items:center;justify-content:space-between;gap:var(--sp-3);font-size:clamp(18px,1.8vw,24px);font-weight:700;line-height:1.2;letter-spacing:-.02em}
+.pt-card b{display:flex;align-items:center;justify-content:space-between;gap:var(--sp-3);font-size:clamp(18px,1.8vw,24px);font-weight:600;line-height:1.2;letter-spacing:-.02em}
 .pt-card b i{flex:none;width:38px;height:38px;border-radius:50%;background:var(--accent);color:#fff;display:grid;place-items:center;font-size:16px}
 
 /* ---------- FAQ ---------- */
 .faq{max-width:900px;margin:0 auto;padding:clamp(20px,3svh,32px) clamp(20px,6vw,72px);border-radius:var(--r-l);background:var(--lav)}
 .faq-sub{margin-top:var(--sp-3);text-align:center;color:var(--ink-2)}
-.faq-sub a{font-weight:700;color:var(--brand);text-decoration:underline;text-underline-offset:4px}
+.faq-sub a{font-weight:500;color:var(--brand);text-decoration:underline;text-underline-offset:4px}
 .faq-list{margin-top:var(--sp-4);border-top:1px solid var(--line)}
 .qa{border-bottom:1px solid var(--line)}
-.qa button{width:100%;display:flex;align-items:center;justify-content:space-between;gap:var(--sp-4);padding:clamp(8px,1.4svh,12px) 0;text-align:left;font-weight:700;font-size:clamp(16px,1.5vw,18px);line-height:1.4}
+.qa button{width:100%;display:flex;align-items:center;justify-content:space-between;gap:var(--sp-4);padding:clamp(8px,1.4svh,12px) 0;text-align:left;font-weight:500;font-size:clamp(16px,1.5vw,18px);line-height:1.4}
 .qa button:hover{color:var(--logo)}
 .qa .pm{flex:none;font-size:18px;color:var(--logo);transition:transform .4s var(--ease)}
 .qa.open .pm{transform:rotate(45deg)}
@@ -267,7 +271,7 @@ html:has(.pt-pop[open]){overflow:hidden}
 }
 .form-card{background:#fff;border-radius:28px;padding:clamp(18px,3svh,32px) clamp(18px,3vw,36px);box-shadow:inset 0 0 0 1px var(--line),0 40px 80px -50px rgba(40,13,56,.4)}
 .field{display:grid;gap:7px;margin-bottom:clamp(10px,1.8svh,18px)}
-.field>.lbl{font-weight:700;font-size:15.5px}
+.field>.lbl{font-weight:500;font-size:15.5px}
 .lbl .opt{margin-left:6px;font-weight:500;font-size:13.5px;color:var(--ink-2)}
 .big{width:100%;height:clamp(40px,5.6svh,56px);border-radius:16px;border:1.5px solid transparent;background:var(--lav);padding:0 22px;font-size:16px;color:var(--ink);transition:border-color .35s,box-shadow .35s,background .35s;appearance:none;-webkit-appearance:none}
 .big::placeholder{color:rgba(40,13,56,.62)}
@@ -280,7 +284,7 @@ textarea.big{height:auto;min-height:64px;padding:16px 22px;resize:vertical;line-
 .chips{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
 .chip{position:relative}
 .chip input,.seg input{position:absolute;opacity:0;pointer-events:none}
-.chip label{display:grid;justify-items:start;gap:10px;padding:16px;border-radius:16px;background:var(--lav);font-weight:700;font-size:15.5px;line-height:1.2;cursor:pointer;transition:box-shadow .3s,background .3s,transform .2s}
+.chip label{display:grid;justify-items:start;gap:10px;padding:16px;border-radius:16px;background:var(--lav);font-weight:500;font-size:15.5px;line-height:1.2;cursor:pointer;transition:box-shadow .3s,background .3s,transform .2s}
 .chip label i{font-size:24px;color:var(--deep)}
 .chip label:hover{box-shadow:inset 0 0 0 1.5px rgba(115,7,225,.35)}
 .chip label:active{transform:scale(.98)}
@@ -288,26 +292,26 @@ textarea.big{height:auto;min-height:64px;padding:16px 22px;resize:vertical;line-
 .field.invalid .chip label{box-shadow:inset 0 0 0 1.5px var(--err)}
 /* хэлбэр: 2 сонголттой segmented товч */
 .seg{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:4px;height:60px;padding:5px;border-radius:16px;background:var(--lav)}
-.seg label{display:grid;place-items:center;border-radius:12px;font-weight:700;font-size:15px;color:var(--ink-2);cursor:pointer;transition:background .3s,color .3s,box-shadow .3s}
+.seg label{display:grid;place-items:center;border-radius:12px;font-weight:500;font-size:15px;color:var(--ink-2);cursor:pointer;transition:background .3s,color .3s,box-shadow .3s}
 .seg input:checked+label{background:#fff;color:var(--purple);box-shadow:0 6px 16px -10px rgba(40,13,56,.5)}
 .chip input:focus-visible+label,.seg input:focus-visible+label{outline:2px solid var(--purple);outline-offset:2px}
 .pre-wrap{position:relative}
 .pre-wrap .pre{position:absolute;left:20px;top:50%;transform:translateY(-50%);font-weight:600;color:var(--ink-2);pointer-events:none}
 .pre-wrap .big{padding-left:70px}
-.err{display:none;font-size:13.5px;font-weight:700;color:var(--err)}
+.err{display:none;font-size:13.5px;font-weight:600;color:var(--err)}
 .field.invalid .err{display:block}
 .field.invalid .big{box-shadow:inset 0 0 0 1.5px var(--err)}
-.send{width:100%;height:60px;border-radius:16px;background:var(--brand);color:#fff;font-weight:700;font-size:17px;display:flex;align-items:center;justify-content:center;gap:10px;transition:background .3s,transform .2s}
+.send{width:100%;height:60px;border-radius:16px;background:var(--brand);color:#fff;font-weight:600;font-size:17px;display:flex;align-items:center;justify-content:center;gap:10px;transition:background .3s,transform .2s}
 .send:hover{background:var(--deep)}
 .send:active{transform:scale(.98)}
 .send[disabled]{opacity:.7;pointer-events:none}
 .form-note{font-size:13px;color:var(--ink-2);margin-top:12px}
-.form-error{display:none;margin-top:12px;padding:12px 16px;border-radius:12px;background:rgba(194,24,91,.08);color:var(--err);font-weight:700;font-size:14px}
+.form-error{display:none;margin-top:12px;padding:12px 16px;border-radius:12px;background:rgba(194,24,91,.08);color:var(--err);font-weight:600;font-size:14px}
 .form-error.show{display:block}
 .ok-box{display:none;text-align:center;padding:36px 10px}
 .ok-box.show{display:block}
 .ok-box .ok{width:76px;height:76px;margin:0 auto 18px;border-radius:50%;background:var(--purple);color:#fff;display:grid;place-items:center;font-size:36px}
-.ok-box b{display:block;font-size:24px;font-weight:700}
+.ok-box b{display:block;font-size:24px;font-weight:600}
 .ok-box p{margin-top:8px;color:var(--ink-2)}
 
 /* ---------- FOOTER ---------- */
@@ -322,7 +326,7 @@ textarea.big{height:auto;min-height:64px;padding:16px 22px;resize:vertical;line-
 .ft-links a,.ft-contact a{text-decoration:none;font-size:16px}
 .ft-links a:hover,.ft-contact a:hover{text-decoration:underline}
 .ft-contact{display:grid;gap:var(--sp-3)}
-.ft-contact a{display:inline-flex;align-items:center;gap:var(--sp-3);font-weight:700;font-size:17px}
+.ft-contact a{display:inline-flex;align-items:center;gap:var(--sp-3);font-weight:500;font-size:17px}
 .ft-contact i{font-size:20px}
 .ft-bottom{border-top:1px solid rgba(255,255,255,.2);padding:var(--sp-5) 0;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:var(--sp-3);font-size:14px;color:rgba(255,255,255,.82)}
 .to-top{display:inline-flex;align-items:center;gap:var(--sp-2);font-weight:600;text-decoration:none}
@@ -367,7 +371,7 @@ textarea.big{height:auto;min-height:64px;padding:16px 22px;resize:vertical;line-
   .mc-item small{display:none}
   .mc-pane:not(.on){display:none} /* утсан дээр жагсаалт дээд талд тул өндөр өөрчлөгдөх нь мэдрэгдэхгүй; хоосон зай үлдээхгүй */
   .nav.open .links .links-cta{display:block;margin-top:var(--sp-1)}
-  .nav.open .links .links-cta a{background:var(--accent);color:#fff;font-weight:700;text-align:center}
+  .nav.open .links .links-cta a{background:var(--accent);color:#fff;font-weight:600;text-align:center}
   /* сонгосон машин: нил картад том зураг, нэр, үнэ, үзүүлэлт, хүсэлтийн товч */
   .mc-detail{min-height:0;padding:var(--sp-5);border-left:0;border-radius:var(--r-l);background:var(--lav)}
   .mc-detail-top{grid-template-columns:1fr;justify-items:center;text-align:center;gap:var(--sp-4)}
@@ -401,6 +405,11 @@ textarea.big{height:auto;min-height:64px;padding:16px 22px;resize:vertical;line-
   .row2--keep .chev{right:6px;width:28px;height:28px}
 }
 @media (max-width:640px){
+  /* Нөхцлийн popover утсан дээр доороос гулсаж гарах цонх (bottom sheet) */
+  .pt-pop{margin:auto 0 0;width:100%;max-width:100%;max-height:88svh;padding:10px 18px calc(24px + env(safe-area-inset-bottom));border-radius:24px 24px 0 0}
+  .pt-pop[open]{animation:sheetUp .42s var(--ease) both}
+  @keyframes sheetUp{from{transform:translateY(100%)}}
+  .pt-grab{display:block;width:40px;height:5px;margin:0 auto 12px;border-radius:3px;background:rgba(40,13,56,.2)}
   /* --- утасны дизайн (toki.mn-ийн утасны хувилбарын зарчмаар: бүтэн дэлгэц hero, зүүн тийш тэгшилсэн бичиг, давхарласан карт) --- */
   :root{--pays-h:84px}
   .nav:not(.scrolled):not(.open) .nav-in{background:transparent;box-shadow:none}
@@ -483,7 +492,7 @@ textarea.big{height:auto;min-height:64px;padding:16px 22px;resize:vertical;line-
 
 <!-- ================= ТӨЛБӨРИЙН СИСТЕМ ================= -->
 <section class="pays" aria-label="Бүх төрлийн төлбөрийн систем">
-  <div class="pay-marq" data-s style="--i:0">
+  <div class="pay-marq" role="region" aria-label="Дэмжигдсэн төлбөрийн хэрэгслүүд" tabindex="0" data-s style="--i:0">
     <ul class="pay-track"><li><img src="img/pay/qpay.png" width="64" height="68" alt="QPay" loading="lazy"></li><li><img src="img/pay/pass.png" width="210" height="68" alt="pass" loading="lazy"></li><li><img src="img/pay/toki.png" width="69" height="69" alt="Toki" loading="lazy"></li><li><img src="img/pay/socialpay.png" width="95" height="96" alt="SocialPay" loading="lazy"></li><li><img src="img/pay/hipay.png" width="187" height="71" alt="hipay" loading="lazy"></li><li><img src="img/pay/monpay.png" width="131" height="96" alt="monpay" loading="lazy"></li><li><img src="img/pay/tino.png" width="293" height="67" alt="Tino pay" loading="lazy"></li><li><img src="img/pay/qpay.png" width="64" height="68" alt="QPay" loading="lazy"></li><li><img src="img/pay/pass.png" width="210" height="68" alt="pass" loading="lazy"></li><li><img src="img/pay/toki.png" width="69" height="69" alt="Toki" loading="lazy"></li><li><img src="img/pay/socialpay.png" width="95" height="96" alt="SocialPay" loading="lazy"></li><li><img src="img/pay/hipay.png" width="187" height="71" alt="hipay" loading="lazy"></li><li><img src="img/pay/monpay.png" width="131" height="96" alt="monpay" loading="lazy"></li><li><img src="img/pay/tino.png" width="293" height="67" alt="Tino pay" loading="lazy"></li></ul>
     <ul class="pay-track" aria-hidden="true"><li><img src="img/pay/qpay.png" width="64" height="68" alt="QPay" loading="lazy"></li><li><img src="img/pay/pass.png" width="210" height="68" alt="pass" loading="lazy"></li><li><img src="img/pay/toki.png" width="69" height="69" alt="Toki" loading="lazy"></li><li><img src="img/pay/socialpay.png" width="95" height="96" alt="SocialPay" loading="lazy"></li><li><img src="img/pay/hipay.png" width="187" height="71" alt="hipay" loading="lazy"></li><li><img src="img/pay/monpay.png" width="131" height="96" alt="monpay" loading="lazy"></li><li><img src="img/pay/tino.png" width="293" height="67" alt="Tino pay" loading="lazy"></li><li><img src="img/pay/qpay.png" width="64" height="68" alt="QPay" loading="lazy"></li><li><img src="img/pay/pass.png" width="210" height="68" alt="pass" loading="lazy"></li><li><img src="img/pay/toki.png" width="69" height="69" alt="Toki" loading="lazy"></li><li><img src="img/pay/socialpay.png" width="95" height="96" alt="SocialPay" loading="lazy"></li><li><img src="img/pay/hipay.png" width="187" height="71" alt="hipay" loading="lazy"></li><li><img src="img/pay/monpay.png" width="131" height="96" alt="monpay" loading="lazy"></li><li><img src="img/pay/tino.png" width="293" height="67" alt="Tino pay" loading="lazy"></li></ul>
   </div>
@@ -507,7 +516,7 @@ textarea.big{height:auto;min-height:64px;padding:16px 22px;resize:vertical;line-
     </div>
   </div>
   <div class="wrap">
-    <div class="vms-marq" aria-label="VMS боломжууд" data-s style="--i:2">
+    <div class="vms-marq" role="region" aria-label="VMS боломжууд" tabindex="0" data-s style="--i:2">
       <ul class="vms-track"><li><i class="ph ph-squares-four" aria-hidden="true"></i>Нэгдсэн удирдлага</li><li><i class="ph ph-pulse" aria-hidden="true"></i>Бодит цагийн хяналт</li><li><i class="ph ph-chart-bar" aria-hidden="true"></i>Борлуулалтын тайлан</li><li><i class="ph ph-package" aria-hidden="true"></i>Бараа материалын удирдлага</li><li><i class="ph ph-wallet" aria-hidden="true"></i>Орлогын хяналт</li><li><i class="ph ph-trend-down" aria-hidden="true"></i>Зардал бууруулах</li></ul>
       <ul class="vms-track" aria-hidden="true"><li><i class="ph ph-squares-four" aria-hidden="true"></i>Нэгдсэн удирдлага</li><li><i class="ph ph-pulse" aria-hidden="true"></i>Бодит цагийн хяналт</li><li><i class="ph ph-chart-bar" aria-hidden="true"></i>Борлуулалтын тайлан</li><li><i class="ph ph-package" aria-hidden="true"></i>Бараа материалын удирдлага</li><li><i class="ph ph-wallet" aria-hidden="true"></i>Орлогын хяналт</li><li><i class="ph ph-trend-down" aria-hidden="true"></i>Зардал бууруулах</li></ul>
     </div>
@@ -532,46 +541,46 @@ textarea.big{height:auto;min-height:64px;padding:16px 22px;resize:vertical;line-
       <button type="button" class="pt-card" data-pt="rent" aria-haspopup="dialog" aria-expanded="false" aria-controls="ptPop"><i class="ph ph-key" aria-hidden="true"></i><b>Түрээсийн үйлчилгээ<i class="ph-bold ph-arrow-up-right" aria-hidden="true"></i></b></button>
       <button type="button" class="pt-card" data-pt="buy" aria-haspopup="dialog" aria-expanded="false" aria-controls="ptPop"><i class="ph ph-shopping-cart-simple" aria-hidden="true"></i><b>Машин худалдан авах<i class="ph-bold ph-arrow-up-right" aria-hidden="true"></i></b></button>
       <a class="pt-card" href="#contact" data-dir="d1"><i class="ph ph-map-pin" aria-hidden="true"></i><b>Автомат машин суурилуулах<i class="ph-bold ph-arrow-up-right" aria-hidden="true"></i></b></a>
-      <dialog class="pt-pop" id="ptPop" aria-labelledby="ptPopT"><button class="pt-x" type="button" aria-label="Хаах" data-close><i class="ph ph-x" aria-hidden="true"></i></button><div id="ptPopBody"></div></dialog>
+      <dialog class="pt-pop" id="ptPop" aria-labelledby="ptPopT"><span class="pt-grab" aria-hidden="true"></span><button class="pt-x" type="button" aria-label="Хаах" data-close><i class="ph ph-x" aria-hidden="true"></i></button><div id="ptPopBody"></div></dialog>
     </div>
   </div>
   <template id="tpl-rent">
     <div class="terms"><h3>Түрээсийн нөхцөл</h3>
-      <p class="terms-lede">Машиныг өөрийн бизнесийн хэрэгцээ, боломжид нийцүүлэн түрээслэн ашиглах боломжтой.</p>
-      <!-- ТҮРЭЭСИЙН ҮНЭ: эх баримтад (АВТОМАТ ХУДАЛДААНЫ МАШИН ТҮРЭЭСЛЭХ.docx) сарын түрээс, барьцааны дүн байхгүй. Ирмэгц энд <table class="terms-price"> хүснэгт нэмнэ (CSS бэлэн). -->
+      <p class="terms-lede">Машиныг бизнесийнхээ хэрэгцээнд нийцүүлэн түрээслэх боломжтой.</p>
+      <ul class="terms-chips"><li>6+ сарын гэрээ</li><li>2 сарын урьдчилгаа</li><li>Барьцаатай</li></ul>
+      <!-- ТҮРЭЭСИЙН ҮНЭ: эх баримтад (АВТОМАТ ХУДАЛДААНЫ МАШИН ТҮРЭЭСЛЭХ.docx) сарын түрээс, барьцааны дүн байхгүй. Ирмэгц энд нэмнэ. -->
       <h4 class="terms-sub">Хэрхэн түрээслэх вэ?</h4>
       <ol class="terms-steps">
-          <li style="--i:0"><b>Хүсэлт өгөх</b><p>Доорх формоор түрээслэх хүсэлтээ илгээнэ.</p></li>
-          <li style="--i:1"><b>Гэрээ байгуулах</b><p>Хамгийн багадаа 6 сарын хугацаатай. Эхний 2 сарын төлбөр болон гэрээнд заасан барьцааг төлнө.</p></li>
-          <li style="--i:2"><b>Систем, зааварчилгаа</b><p>Удирдлагын системд (VMS) нэвтрэх эрх нээж, ашиглалтын зааварчилгаа өгнө.</p></li>
-          <li style="--i:3"><b>Борлуулалт эхлэх</b><p>Орлого таны дансанд шууд орно. Түрээсийн хугацаанд засвар, үйлчилгээг бид дэмжинэ.</p></li>
+          <li style="--i:0"><b>Хүсэлт өгөх</b><p>Формоор хүсэлтээ илгээнэ.</p></li>
+          <li style="--i:1"><b>Гэрээ байгуулах</b><p><strong>6+ сарын</strong> гэрээ. Эхний <strong>2 сарын</strong> төлбөр, барьцаа төлнө.</p></li>
+          <li style="--i:2"><b>Систем, зааварчилгаа</b><p>VMS системийн эрх, ашиглалтын зааварчилгаа авна.</p></li>
+          <li style="--i:3"><b>Борлуулалт эхлэх</b><p>Орлого таны дансанд. Засвар, үйлчилгээний дэмжлэгтэй.</p></li>
       </ol>
       <h4 class="terms-sub">Танд ашигтай нь</h4>
       <ul class="terms-benefits">
-          <li><i class="ph ph-wallet" aria-hidden="true"></i><b>Орлогоо шууд хүлээн авах</b><p>Борлуулалтын орлого түрээслэгчийн өөрийн дансанд шууд төвлөрнө.</p></li>
-          <li><i class="ph ph-tag" aria-hidden="true"></i><b>Үнийн уян хатан бодлого</b><p>Худалдаалах бүтээгдэхүүний борлуулах үнийг түрээслэгч өөрөө тогтооно.</p></li>
-          <li><i class="ph ph-squares-four" aria-hidden="true"></i><b>Бүтээгдэхүүний сонголтоо удирдах</b><p>Машинаар худалдаалах бүтээгдэхүүний нэр төрөл, сонголтыг түрээслэгч өөрөө хариуцна.</p></li>
+          <li><i class="ph ph-wallet" aria-hidden="true"></i><b>Орлогоо шууд авна</b><p>Борлуулалтын орлого таны дансанд шууд орно.</p></li>
+          <li><i class="ph ph-tag" aria-hidden="true"></i><b>Үнээ өөрөө тогтооно</b><p>Бүтээгдэхүүний борлуулах үнийг та тогтооно.</p></li>
+          <li><i class="ph ph-squares-four" aria-hidden="true"></i><b>Сонголтоо өөрөө удирдана</b><p>Юу зарахаа өөрөө сонгож, хариуцна.</p></li>
       </ul>
-      <div class="terms-foot"><a class="btn btn--solid terms-cta" href="#contact" data-dir="d2">Түрээслэх хүсэлт өгөх <i class="ph-bold ph-arrow-right" aria-hidden="true"></i></a><button type="button" class="terms-switch" data-switch="buy">Худалдан авах нөхцөл харах</button></div>
     </div>
   </template>
   <template id="tpl-buy">
     <div class="terms"><h3>Худалдан авах нөхцөл</h3>
-      <p class="terms-lede">Машиныг бүрэн төлбөрөөр, зээлээр эсвэл түрээсэлж байсан машинаа худалдан авах хэлбэрээр өмчлөх боломжтой.</p>
+      <p class="terms-lede">Бүрэн төлбөрөөр, зээлээр эсвэл түрээсэлж байсан машинаа худалдан авч болно.</p>
+      <ul class="terms-chips"><li>12–23 сая ₮</li><li>50% урьдчилгаатай зээл</li><li>Систем: 50,000 ₮/сар</li></ul>
       <h4 class="terms-sub">Хэрхэн худалдан авах вэ?</h4>
       <ol class="terms-steps">
-          <li style="--i:0"><b>Хүсэлт өгөх</b><p>Доорх формоор худалдан авах хүсэлтээ илгээнэ.</p></li>
-          <li style="--i:1"><b>Загвараа сонгох</b><p>Бизнесийн хэрэгцээндээ тохирох машины загварыг сонгоно.</p></li>
-          <li style="--i:2"><b>Төлбөрөө төлөх</b><p>Бүрэн төлбөрөөр, эсвэл 50% урьдчилгаатай зээлээр (12 сар, жилийн 18%). Түрээсэлж байсан машинаа элэгдлийг тооцон авч болно.</p></li>
-          <li style="--i:3"><b>Ашиглаж эхлэх</b><p>Систем ашиглалтын төлбөр машин тус бүрд сарын 50,000 ₮. Орлого таны дансанд шууд орно.</p></li>
+          <li style="--i:0"><b>Хүсэлт өгөх</b><p>Формоор хүсэлтээ илгээнэ.</p></li>
+          <li style="--i:1"><b>Загвараа сонгох</b><p>Хэрэгцээндээ тохирох загварыг сонгоно. Үнэ: <strong>12–23 сая ₮</strong>.</p></li>
+          <li style="--i:2"><b>Төлбөрөө төлөх</b><p>Бүтнээр, эсвэл <strong>50%</strong> урьдчилгаатай зээлээр (<strong>12 сар</strong>, <strong>жилийн 18%</strong>). Түрээсийн машинд элэгдэл тооцно.</p></li>
+          <li style="--i:3"><b>Ашиглаж эхлэх</b><p>Систем ашиглалт сард <strong>50,000 ₮</strong>. Орлого таны дансанд.</p></li>
       </ol>
       <h4 class="terms-sub">Танд ашигтай нь</h4>
       <ul class="terms-benefits">
-          <li><i class="ph ph-wallet" aria-hidden="true"></i><b>Орлогоо бүрэн удирдах</b><p>Машинаар хийгдсэн борлуулалтын орлого худалдан авагчийн өөрийн дансанд шууд төвлөрнө.</p></li>
-          <li><i class="ph ph-tag" aria-hidden="true"></i><b>Үнээ бие даан тогтоох</b><p>Зах зээлийн эрэлт, бизнесийн бодлогодоо нийцүүлэн борлуулах үнээ өөрөө тогтооно.</p></li>
-          <li><i class="ph ph-squares-four" aria-hidden="true"></i><b>Нэр төрлөө чөлөөтэй сонгох</b><p>Бүтээгдэхүүний сонголт, нөөц бүрдүүлэлт, борлуулалтыг худалдан авагч өөрөө хариуцна.</p></li>
+          <li><i class="ph ph-wallet" aria-hidden="true"></i><b>Орлогоо бүрэн удирдана</b><p>Борлуулалтын орлого таны дансанд шууд орно.</p></li>
+          <li><i class="ph ph-tag" aria-hidden="true"></i><b>Үнээ өөрөө тогтооно</b><p>Зах зээлдээ тохируулан үнээ тогтооно.</p></li>
+          <li><i class="ph ph-squares-four" aria-hidden="true"></i><b>Нэр төрлөө өөрөө сонгоно</b><p>Бүтээгдэхүүн, нөөцөө өөрөө сонгож, хариуцна.</p></li>
       </ul>
-      <div class="terms-foot"><a class="btn btn--solid terms-cta" href="#contact" data-dir="d4">Худалдан авах хүсэлт өгөх <i class="ph-bold ph-arrow-right" aria-hidden="true"></i></a><button type="button" class="terms-switch" data-switch="rent">Түрээсийн нөхцөл харах</button></div>
     </div>
   </template>
 </section>
@@ -829,12 +838,19 @@ const fillPop = kind => { popBody.innerHTML = $('#tpl-' + kind).innerHTML; popBo
 $$('[data-pt]').forEach(b => b.addEventListener('click', () => {
   popFrom = b; fillPop(b.dataset.pt); b.setAttribute('aria-expanded', 'true'); pop.showModal();
 }));
+// утас: дээд хэсгээс доош татахад (110px+) хаагдана, бага бол буцаж байрандаа орно
+let sheetY = null, sheetD = 0;
+pop.addEventListener('touchstart', e => { if (!matchMedia('(max-width:640px)').matches || pop.scrollTop > 0) return; sheetY = e.touches[0].clientY; sheetD = 0; pop.style.transition = 'none'; }, { passive:true });
+pop.addEventListener('touchmove', e => { if (sheetY === null) return; sheetD = Math.max(0, e.touches[0].clientY - sheetY); pop.style.transform = sheetD ? `translateY(${sheetD}px)` : ''; }, { passive:true });
+pop.addEventListener('touchend', () => {
+  if (sheetY === null) return; sheetY = null; pop.style.transition = 'transform .25s ease';
+  if (sheetD > 110) { pop.style.transform = 'translateY(100%)'; setTimeout(() => { pop.close(); pop.style.transform = pop.style.transition = ''; }, 240); }
+  else pop.style.transform = '';
+});
 pop.addEventListener('close', () => { popFrom?.setAttribute('aria-expanded', 'false'); popFrom?.focus({ preventScroll:true }); });
 pop.addEventListener('click', e => {
   const r = pop.getBoundingClientRect(), outside = e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
-  const sw = e.target.closest('[data-switch]');
-  if (sw) { fillPop(sw.dataset.switch); pop.querySelector('.pt-x').focus(); return; }   // Түрээс ⇄ Худалдан авах нөхцөл хооронд шууд шилжинэ
-  if (outside || e.target.closest('[data-close], .terms-cta')) pop.close();   // .terms-cta: хаагаад захиалгын форм руу очно
+  if (outside || e.target.closest('[data-close]')) pop.close();
 });
 
 /* ---------- FAQ (accordion): бүгд хаалттай; утсан дээр эхний 5 ---------- */
