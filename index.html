@@ -47,7 +47,7 @@
   --sp-1:4px; --sp-2:8px; --sp-3:12px; --sp-4:16px; --sp-5:24px; --sp-6:32px; --sp-7:48px;
   --sec:clamp(40px,6vw,96px);
   --gut:clamp(16px,4vw,40px);
-  --nav-h:72px; --nav-b:calc(clamp(10px,2.9vw,42px) + clamp(60px,5.8vw,83px)); --pays-h:clamp(110px,10.7vw,155px);
+  --nav-h:72px; --nav-b:calc(clamp(10px,2.9vw,42px) + clamp(60px,5.8vw,83px)); --pays-h:clamp(76px,7vw,100px);
   --ease:cubic-bezier(.22,1,.36,1);
   --sans:"Manrope",system-ui,sans-serif;
   --display:"Manrope",system-ui,sans-serif;
@@ -102,15 +102,15 @@ img{max-width:100%}
 
 /* ---------- HERO (PSD) ---------- */
 .hero{position:relative;overflow:hidden;color:#fff;background:linear-gradient(53deg,#CA75F5 0%,#8F3DDD 50%,#6616CD 100%)} /* PSD-ийн өнцөг: өнгө голдуу зүүнээс баруун тийш уусна */
-.hero-in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:var(--sp-6);min-height:max(560px,calc(100svh - var(--pays-h)));padding-top:calc(var(--nav-h) + var(--sp-7));padding-bottom:var(--sp-6)}
-.hero-h1{font-family:"Anybody",var(--display);font-stretch:150%;font-size:clamp(28px,4.1vw,59px);line-height:.93;letter-spacing:0;text-transform:uppercase;font-weight:400}
+.hero-in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:var(--sp-6);min-height:max(420px,calc(100svh - var(--pays-h)));padding-top:calc(var(--nav-h) + clamp(16px,5svh,48px));padding-bottom:var(--sp-6)}
+.hero-h1{font-family:"Anybody",var(--display);font-stretch:150%;font-size:clamp(28px,min(4.1vw,8.2svh),59px);line-height:.93;letter-spacing:0;text-transform:uppercase;font-weight:400}
 .hero-h1 b{display:block;font-weight:900}
 .hero-h1 span:not(.vh){display:block}
 .hero-tag{display:grid;gap:2px;margin-top:var(--sp-3);font-family:"Montserrat",var(--sans);font-style:italic;line-height:1.05}
 .hero-copy{text-shadow:0 2px 18px rgba(52,8,110,.45),0 1px 2px rgba(52,8,110,.25)} /* градиентын цайвар зүүн доод буланд шар/цагаан бичиг уншигдахгүй байсан (2:1) */
 .hero-tag em{font-size:clamp(20px,2.2vw,32px);font-weight:300}
 .hero-tag b{font-size:clamp(20px,2.2vw,32px);font-weight:700;color:#FED417}
-.hero-vm{position:relative;isolation:isolate;justify-self:center;width:min(100%,432px)}
+.hero-vm{position:relative;isolation:isolate;justify-self:center;width:min(100%,432px,calc((100svh - var(--pays-h) - var(--nav-b) - 56px) * 1.077))} /* намхан laptop (1366×768 г.м.) дээр hero + логоны мөр нэг дэлгэцэнд багтана */
 .hero-vm img{display:block;width:100%;height:auto;animation:heroFloat 6s ease-in-out infinite;filter:drop-shadow(0 0 28px rgba(214,150,255,.5))}
 /* машины зурагт нил туяа шингээсэн (hero-machine.webp) — дэвсгэртэй уусна; ирмэгээр нь нил гэрэл */
 /* машин нил дэвсгэрт "наасан" мэт биш: ард нь зөөлөн гэрэл, доор нь шалны сүүдэр, аажуухан хөвнө */
@@ -174,7 +174,7 @@ img{max-width:100%}
 .pay-marq{display:flex;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
 .pay-track{flex:none;display:flex;align-items:center;gap:clamp(32px,5vw,72px);padding-right:clamp(32px,5vw,72px);animation:marq 36s linear infinite}
 .pay-marq:hover .pay-track{animation-play-state:paused}
-.pay-track img{display:block;height:clamp(44px,5vw,64px);width:auto}
+.pay-track img{display:block;height:clamp(30px,3.2vw,44px);width:auto}
 .vms-marq{display:flex;overflow:hidden;margin-top:clamp(32px,3.9vw,56px);-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
 .vms-track{flex:none;display:flex;gap:var(--sp-3);padding-right:var(--sp-3);animation:marq 40s linear infinite}
 .vms-marq:hover .vms-track,.vms-marq:focus-within .vms-track{animation-play-state:paused}
@@ -439,7 +439,7 @@ textarea.big{height:auto;min-height:64px;padding:16px 22px;resize:vertical;line-
   @keyframes sheetUp{from{transform:translateY(100%)}}
   .pt-grab{display:block;width:40px;height:5px;margin:0 auto 12px;border-radius:3px;background:rgba(40,13,56,.2)}
   /* --- утасны дизайн (toki.mn-ийн утасны хувилбарын зарчмаар: бүтэн дэлгэц hero, зүүн тийш тэгшилсэн бичиг, давхарласан карт) --- */
-  :root{--pays-h:84px}
+  :root{--pays-h:64px}
   .nav:not(.scrolled):not(.open) .nav-in{background:transparent;box-shadow:none}
   .nav:not(.scrolled):not(.open) .logo-c{display:none}
   .nav:not(.scrolled):not(.open) .logo-w{display:block}
@@ -452,7 +452,7 @@ textarea.big{height:auto;min-height:64px;padding:16px 22px;resize:vertical;line-
   .fab-top{position:fixed;right:12px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:50;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.88);color:var(--ink);font-size:18px;box-shadow:0 12px 30px -12px rgba(40,13,56,.5);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);opacity:0;pointer-events:none;transform:translateY(12px);transition:opacity .3s,transform .3s}
   .fab-top.show{opacity:1;pointer-events:auto;transform:none}
   .pay-track{gap:28px;padding-right:28px}
-  .pay-track img{height:34px}
+  .pay-track img{height:28px}
   .rule>.wrap{border-top:0}
   #vms{padding-top:0}
   .vms-panel{padding-top:36px}
@@ -520,7 +520,7 @@ textarea.big{height:auto;min-height:64px;padding:16px 22px;resize:vertical;line-
 
 <!-- ================= ТӨЛБӨРИЙН СИСТЕМ ================= -->
 <section class="pays" aria-label="Бүх төрлийн төлбөрийн систем">
-  <div class="pay-marq" role="region" aria-label="Дэмжигдсэн төлбөрийн хэрэгслүүд" tabindex="0" data-s style="--i:0">
+  <div class="pay-marq" role="region" aria-label="Дэмжигдсэн төлбөрийн хэрэгслүүд" tabindex="0">
     <ul class="pay-track"><li><img src="img/pay/qpay.png" width="64" height="68" alt="QPay" loading="lazy"></li><li><img src="img/pay/pass.png" width="210" height="68" alt="pass" loading="lazy"></li><li><img src="img/pay/toki.svg" width="69" height="69" alt="Toki" loading="lazy"></li><li><img src="img/pay/socialpay.png" width="95" height="96" alt="SocialPay" loading="lazy"></li><li><img src="img/pay/hipay.png" width="187" height="71" alt="hipay" loading="lazy"></li><li><img src="img/pay/monpay.png" width="131" height="96" alt="monpay" loading="lazy"></li><li><img src="img/pay/tino.png" width="293" height="67" alt="Tino pay" loading="lazy"></li><li><img src="img/pay/qpay.png" width="64" height="68" alt="QPay" loading="lazy"></li><li><img src="img/pay/pass.png" width="210" height="68" alt="pass" loading="lazy"></li><li><img src="img/pay/toki.svg" width="69" height="69" alt="Toki" loading="lazy"></li><li><img src="img/pay/socialpay.png" width="95" height="96" alt="SocialPay" loading="lazy"></li><li><img src="img/pay/hipay.png" width="187" height="71" alt="hipay" loading="lazy"></li><li><img src="img/pay/monpay.png" width="131" height="96" alt="monpay" loading="lazy"></li><li><img src="img/pay/tino.png" width="293" height="67" alt="Tino pay" loading="lazy"></li></ul>
     <ul class="pay-track" aria-hidden="true"><li><img src="img/pay/qpay.png" width="64" height="68" alt="QPay" loading="lazy"></li><li><img src="img/pay/pass.png" width="210" height="68" alt="pass" loading="lazy"></li><li><img src="img/pay/toki.svg" width="69" height="69" alt="Toki" loading="lazy"></li><li><img src="img/pay/socialpay.png" width="95" height="96" alt="SocialPay" loading="lazy"></li><li><img src="img/pay/hipay.png" width="187" height="71" alt="hipay" loading="lazy"></li><li><img src="img/pay/monpay.png" width="131" height="96" alt="monpay" loading="lazy"></li><li><img src="img/pay/tino.png" width="293" height="67" alt="Tino pay" loading="lazy"></li><li><img src="img/pay/qpay.png" width="64" height="68" alt="QPay" loading="lazy"></li><li><img src="img/pay/pass.png" width="210" height="68" alt="pass" loading="lazy"></li><li><img src="img/pay/toki.svg" width="69" height="69" alt="Toki" loading="lazy"></li><li><img src="img/pay/socialpay.png" width="95" height="96" alt="SocialPay" loading="lazy"></li><li><img src="img/pay/hipay.png" width="187" height="71" alt="hipay" loading="lazy"></li><li><img src="img/pay/monpay.png" width="131" height="96" alt="monpay" loading="lazy"></li><li><img src="img/pay/tino.png" width="293" height="67" alt="Tino pay" loading="lazy"></li></ul>
   </div>
