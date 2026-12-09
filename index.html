@@ -191,16 +191,16 @@ img{max-width:100%}
 /* бүх машины тайлбар нэг нүдэнд давхар — хайрцаг хамгийн өндөр машиных шиг тогтмол, сонголт солиход үсрэхгүй */
 .mc-pane{grid-area:1/1;display:grid;gap:var(--sp-3);align-content:start;visibility:hidden;opacity:0;transition:opacity .3s}
 .mc-pane.on{visibility:visible;opacity:1}
-.mc-list{position:relative;display:grid;gap:var(--sp-2);max-height:calc(46svh / var(--z,1));overflow-y:auto;overscroll-behavior:contain;padding:2px var(--sp-2) 2px 2px;scrollbar-width:thin}
-.mc-item{display:grid;grid-template-columns:64px minmax(0,1fr);gap:var(--sp-3);align-items:center;padding:var(--sp-2) var(--sp-3);border-radius:var(--r-m);text-align:left;transition:background .25s,box-shadow .25s}
+.mc-list{position:relative;display:grid;gap:6px;max-height:calc(56svh / var(--z,1));overflow-y:auto;overscroll-behavior:contain;padding:2px var(--sp-2) 2px 2px;scrollbar-width:thin}
+.mc-item{display:grid;grid-template-columns:56px minmax(0,1fr);gap:var(--sp-3);align-items:center;padding:6px var(--sp-3);border-radius:var(--r-m);text-align:left;transition:background .25s,box-shadow .25s}
 .mc-item:hover{background:var(--lav)}
 .mc-item[aria-selected=true]{background:var(--lav);box-shadow:inset 0 0 0 2px var(--brand)}
-.mc-item img{display:block;width:64px;height:80px;object-fit:contain}
+.mc-item img{display:block;width:56px;height:68px;object-fit:contain} /* 5 машин жагсаалтад гүйлгэхгүйгээр багтана */
 .mc-item b{display:block;font-size:16px;font-weight:500;line-height:1.25}
 .mc-item small{display:block;font-size:14px;line-height:1.3;color:var(--ink-2)}
 .mc-detail{display:grid;align-content:start;min-height:0;padding-left:var(--sp-6);border-left:1px solid var(--line)}
 .mc-detail-top{display:grid;grid-template-columns:minmax(0,200px) minmax(0,1fr);gap:var(--sp-5);align-items:center}
-.mc-detail-top img{display:block;width:100%;max-height:calc(25svh / var(--z,1));object-fit:contain}
+.mc-detail-top img{display:block;width:100%;max-height:calc(22svh / var(--z,1));object-fit:contain}
 .mc-detail h3{font-size:clamp(24px,2.6vw,34px);font-weight:600;line-height:1.1;letter-spacing:-.03em}
 .mc-kind{margin-top:var(--sp-2);color:var(--ink-2)}
 .mc-price{display:flex;flex-wrap:wrap;gap:var(--sp-2) var(--sp-5);margin-top:var(--sp-3)}
@@ -209,13 +209,13 @@ img{max-width:100%}
 .mc-price dd{font-size:clamp(20px,2.2vw,26px);font-weight:700;letter-spacing:-.02em;color:var(--brand);font-variant-numeric:tabular-nums;white-space:nowrap}
 .mc-item .mc-lp{margin-top:2px;font-weight:600;color:var(--brand)}
 .mc-ico,.mc-heat{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-3) var(--sp-5)}
-.mc-ico img,.mc-heat img{display:block;height:34px;width:auto}
+.mc-ico img,.mc-heat img{display:block;height:28px;width:auto}
 .mc-heat div{display:flex;align-items:center;gap:var(--sp-3);font-size:13px;line-height:1.3;color:var(--ink-2)}
 .mc-heat b{display:block;color:var(--ink);font-size:14px}
-.mc-specs div{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:var(--sp-3);padding:var(--sp-2) 0;font-size:14px;line-height:1.4;border-top:1px solid var(--line)}
+.mc-specs div{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:var(--sp-3);padding:6px 0;font-size:14px;line-height:1.4;border-top:1px solid var(--line)}
 .mc-specs dt{color:var(--ink-2)}
 .mc-specs dd{font-weight:500}
-.mc-note{font-size:13px;line-height:1.55;color:var(--ink-2)}
+.mc-feature{padding:10px var(--sp-4);border-radius:var(--r-m);background:var(--lav);font-size:15px;font-weight:500;line-height:1.5;color:var(--ink)} /* P загварын онцлог: дээр, тод */
 .mc-buy{display:flex;align-items:flex-end;gap:var(--sp-5);margin-top:var(--sp-3)}
 .mc-buy .mc-price{flex-direction:column;gap:var(--sp-2);margin-top:0} /* 2 үнэтэй бол дээр доороо; сагс үргэлж төгсгөлд */
 .mc-acts{display:flex;gap:10px}
@@ -397,7 +397,7 @@ textarea.big{height:auto;min-height:64px;padding:16px 22px;resize:vertical;line-
   .ft-top{grid-template-columns:1fr;gap:var(--sp-5)}
   .mc-split{grid-template-columns:1fr}
   /* утас: бүх машин нэг мөрөнд жижиг табаар (хажуу тийш гүйлгэхгүй) */
-  .mc-list{grid-template-columns:repeat(auto-fit,minmax(72px,1fr));gap:var(--sp-2);max-height:none;overflow:visible;padding:2px}
+  .mc-list{grid-template-columns:repeat(auto-fit,minmax(60px,1fr));gap:var(--sp-2);max-height:none;overflow:visible;padding:2px}
   .mc-item{grid-template-columns:1fr;justify-items:center;gap:6px;padding:10px 4px;text-align:center;background:var(--lav)}
   .mc-item[aria-selected=true]{background:#fff}
   .mc-item img{width:100%;height:64px}
@@ -413,6 +413,7 @@ textarea.big{height:auto;min-height:64px;padding:16px 22px;resize:vertical;line-
   .mc-price,.mc-ico{justify-content:center}
   .mc-ico img,.mc-heat img{mix-blend-mode:multiply} /* дүрсний цагаан дэвсгэр нил карт дээр хайрцаг болж харагдахгүй */
   .mc-buy{justify-content:center}
+  .mc-feature{background:#fff;text-align:left} /* нил карт дотор цагаанаар тодорно */
   :root{--nav-h:64px}
   .links,.nav .btn{display:none}
   .burger{display:grid;justify-self:end}
@@ -925,8 +926,10 @@ form.phone.addEventListener('input', e => e.target.value = e.target.value.replac
 const WATER = 'Цэвэр усны шүүлтүүртэй төвийн шугамд холбох, баллонтой ус байршуулах';
 const MC = [
   { c:0, code:'MTM-S-110', kind:'Хүнс, ундааны автомат', img:'s110', p:[['MTM-UI110', '12,000,000 ₮']], r:[['Багтаамж','300 гаруй бүтээгдэхүүн'],['Хөргөлт','-10…+35°C'],['Дэлгэц','21,5 инч'],['Үйлдлийн систем','Android/Linux'],['Цахилгаан','220V/50Hz, 1500W'],['Холболт','WiFi / 4G / LAN'],['Хэмжээ','1000×1800×1080 мм']] },
-  { c:0, code:'MTM-S-210 / 210P', kind:'Хүнс, ундааны автомат', img:'s210', p:[['MTM-RI210plus', '18,000,000 ₮'], ['MTM-RI210', '17,000,000 ₮']], r:[['Багтаамж','400 гаруй бүтээгдэхүүн'],['Хөргөлт','-10…+35°C'],['Дэлгэц','21,5 инч'],['Үйлдлийн систем','Android/Linux'],['Цахилгаан','220V/50Hz, 1500W'],['Холболт','WiFi / 4G / LAN'],['Хэмжээ','1300×1800×888 мм']], n:'210P загвар 2–3 бүтээгдэхүүнийг нэг дор худалдан авах боломжтой багцлах шийдэлтэй тул худалдан авалтын хугацааг хэмнэнэ.' },
-  { c:0, code:'MTM-S-310 / 310P', kind:'Хүнс, ундааны автомат', img:'s310', p:[['MTM-RI310plus', '23,000,000 ₮'], ['MTM-RI310', '22,000,000 ₮']], r:[['Багтаамж','600 гаруй бүтээгдэхүүн'],['Хөргөлт','-10…+35°C'],['Дэлгэц','21,5 инч'],['Үйлдлийн систем','Android/Linux'],['Цахилгаан','220V/50Hz, 1500W'],['Холболт','WiFi / 4G / LAN'],['Хэмжээ S-310','1800×1800×890 мм'],['Хэмжээ S-310P','1937×1800×937 мм']], n:'310P загвар 2–3 бүтээгдэхүүнийг нэг дор худалдан авах боломжтой багцлах шийдэлтэй тул худалдан авалтын хугацааг хэмнэнэ.' },
+  { c:0, code:'MTM-S-210', kind:'Хүнс, ундааны автомат', img:'s210', p:[['MTM-RI210', '17,000,000 ₮']], r:[['Багтаамж','400 гаруй бүтээгдэхүүн'],['Хөргөлт','-10…+35°C'],['Дэлгэц','21,5 инч'],['Үйлдлийн систем','Android/Linux'],['Цахилгаан','220V/50Hz, 1500W'],['Холболт','WiFi / 4G / LAN'],['Хэмжээ','1300×1800×888 мм']] },
+  { c:0, code:'MTM-S-210P', kind:'Хүнс, ундааны автомат', img:'s210', p:[['MTM-RI210plus', '18,000,000 ₮']], r:[['Багтаамж','400 гаруй бүтээгдэхүүн'],['Хөргөлт','-10…+35°C'],['Дэлгэц','21,5 инч'],['Үйлдлийн систем','Android/Linux'],['Цахилгаан','220V/50Hz, 1500W'],['Холболт','WiFi / 4G / LAN'],['Хэмжээ','1300×1800×888 мм']], n:'210P загвар 2–3 бүтээгдэхүүнийг нэг дор худалдан авах боломжтой багцлах шийдэлтэй тул худалдан авалтын хугацааг хэмнэнэ.' },
+  { c:0, code:'MTM-S-310', kind:'Хүнс, ундааны автомат', img:'s310-classic', p:[['MTM-RI310', '22,000,000 ₮']], r:[['Багтаамж','600 гаруй бүтээгдэхүүн'],['Хөргөлт','-10…+35°C'],['Дэлгэц','21,5 инч'],['Үйлдлийн систем','Android/Linux'],['Цахилгаан','220V/50Hz, 1500W'],['Холболт','WiFi / 4G / LAN'],['Хэмжээ','1800×1800×890 мм']] },
+  { c:0, code:'MTM-S-310P', kind:'Хүнс, ундааны автомат', img:'s310p', p:[['MTM-RI310plus', '23,000,000 ₮']], r:[['Багтаамж','600 гаруй бүтээгдэхүүн'],['Хөргөлт','-10…+35°C'],['Дэлгэц','21,5 инч'],['Үйлдлийн систем','Android/Linux'],['Цахилгаан','220V/50Hz, 1500W'],['Холболт','WiFi / 4G / LAN'],['Хэмжээ','1937×1800×937 мм']], n:'310P загвар 2–3 бүтээгдэхүүнийг нэг дор худалдан авах боломжтой багцлах шийдэлтэй тул худалдан авалтын хугацааг хэмнэнэ.' },
 ];
 const MC_ICO = [['snow', 'Хөргөлт'], ['touch', 'Мэдрэгч дэлгэц'], ['wifi', 'Үнэгүй WiFi']]; // PDF-ийн нүүр хуудсан дээрх дүрс
 (() => {
@@ -935,9 +938,10 @@ const MC_ICO = [['snow', 'Хөргөлт'], ['touch', 'Мэдрэгч дэлгэ
   const items = () => [...list.children];
   const price = m => m.p ? `<dl class="mc-price">${m.p.map(([n, v]) => `<div><dt>${n}</dt><dd>${v}</dd></div>`).join('')}</dl>` : '';
   const body = m => `<div class="mc-detail-top"><img src="img/machines/${m.img}.webp" alt=""><div><h3>${m.code}</h3>${m.kind ? `<p class="mc-kind">${m.kind}</p>` : ''}<div class="mc-buy">${price(m)}<div class="mc-acts"><a class="mc-cart" href="#contact" data-model="${m.code}" aria-label="${m.code} захиалах"><i class="ph ph-shopping-cart-simple" aria-hidden="true"></i></a></div></div></div></div>
+    ${m.n ? `<p class="mc-feature">${m.n}</p>` : ''}
     <div class="mc-ico">${MC_ICO.map(([f, t]) => `<img src="img/icons/${f}.webp" alt="${t}" title="${t}">`).join('')}</div>
     ${m.h ? `<div class="mc-heat">${m.h.map(([f, k, v]) => `<div><img src="img/icons/${f}.webp" alt=""><span>${k}<b>${v}</b></span></div>`).join('')}</div>` : ''}
-    <dl class="mc-specs">${m.r.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>${m.n ? `<p class="mc-note">${m.n}</p>` : ''}`;
+    <dl class="mc-specs">${m.r.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>`;
   const pick = (i, scroll) => { // машин сонгоход баруун талд үзүүлэлт нь гарна
     i = Math.max(0, Math.min(MC.length - 1, i)); cur = i;
     items().forEach((b, k) => { b.setAttribute('aria-selected', k === i); b.tabIndex = k === i ? 0 : -1; });
