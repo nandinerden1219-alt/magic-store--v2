@@ -169,19 +169,18 @@ form.phone.addEventListener('input', e => e.target.value = e.target.value.replac
 
 /* ---------- Бүтээгдэхүүн: каталогийн мэдээлэл (Magic Tech Mongolia LLC, ALL Machine Catalogy) ---------- */
 const MC = [
-  { code:'MTM-S-110', kind:'Хүнс, ундааны автомат', img:'s110', p:[['MTM-UI110', '12,000,000 ₮']], r:[['Багтаамж','300 гаруй бүтээгдэхүүн'],['Хөргөлт','-10…+35°C'],['Дэлгэц','21,5 инч'],['Үйлдлийн систем','Android/Linux'],['Цахилгаан','220V/50Hz, 1500W'],['Холболт','WiFi / 4G / LAN'],['Хэмжээ','1000×1800×1080 мм']] },
-  { code:'MTM-S-210', kind:'Хүнс, ундааны автомат', img:'s210', p:[['MTM-RI210', '17,000,000 ₮']], r:[['Багтаамж','400 гаруй бүтээгдэхүүн'],['Хөргөлт','-10…+35°C'],['Дэлгэц','21,5 инч'],['Үйлдлийн систем','Android/Linux'],['Цахилгаан','220V/50Hz, 1500W'],['Холболт','WiFi / 4G / LAN'],['Хэмжээ','1300×1800×888 мм']] },
-  { code:'MTM-S-210P', kind:'Хүнс, ундааны автомат', img:'s210', p:[['MTM-RI210plus', '18,000,000 ₮']], r:[['Багтаамж','400 гаруй бүтээгдэхүүн'],['Хөргөлт','-10…+35°C'],['Дэлгэц','21,5 инч'],['Үйлдлийн систем','Android/Linux'],['Цахилгаан','220V/50Hz, 1500W'],['Холболт','WiFi / 4G / LAN'],['Хэмжээ','1300×1800×888 мм']], n:'210P загвар 2–3 бүтээгдэхүүнийг нэг дор худалдан авах боломжтой багцлах шийдэлтэй тул худалдан авалтын хугацааг хэмнэнэ.' },
-  { code:'MTM-S-310', kind:'Хүнс, ундааны автомат', img:'s310-classic', p:[['MTM-RI310', '22,000,000 ₮']], r:[['Багтаамж','600 гаруй бүтээгдэхүүн'],['Хөргөлт','-10…+35°C'],['Дэлгэц','21,5 инч'],['Үйлдлийн систем','Android/Linux'],['Цахилгаан','220V/50Hz, 1500W'],['Холболт','WiFi / 4G / LAN'],['Хэмжээ','1800×1800×890 мм']] },
-  { code:'MTM-S-310P', kind:'Хүнс, ундааны автомат', img:'s310p', p:[['MTM-RI310plus', '23,000,000 ₮']], r:[['Багтаамж','600 гаруй бүтээгдэхүүн'],['Хөргөлт','-10…+35°C'],['Дэлгэц','21,5 инч'],['Үйлдлийн систем','Android/Linux'],['Цахилгаан','220V/50Hz, 1500W'],['Холболт','WiFi / 4G / LAN'],['Хэмжээ','1937×1800×937 мм']], n:'310P загвар 2–3 бүтээгдэхүүнийг нэг дор худалдан авах боломжтой багцлах шийдэлтэй тул худалдан авалтын хугацааг хэмнэнэ.' },
+  { code:'MTM-S-110', kind:'Хүнс, ундааны автомат', img:'s110', r:[['Багтаамж','300 гаруй бүтээгдэхүүн'],['Хөргөлт','-10…+35°C'],['Дэлгэц','21,5 инч'],['Үйлдлийн систем','Android/Linux'],['Цахилгаан','220V/50Hz, 1500W'],['Холболт','WiFi / 4G / LAN'],['Хэмжээ','1000×1800×1080 мм']] },
+  { code:'MTM-S-210', kind:'Хүнс, ундааны автомат', img:'s210', r:[['Багтаамж','400 гаруй бүтээгдэхүүн'],['Хөргөлт','-10…+35°C'],['Дэлгэц','21,5 инч'],['Үйлдлийн систем','Android/Linux'],['Цахилгаан','220V/50Hz, 1500W'],['Холболт','WiFi / 4G / LAN'],['Хэмжээ','1300×1800×888 мм']] },
+  { code:'MTM-S-210P', kind:'Хүнс, ундааны автомат', img:'s210', r:[['Багтаамж','400 гаруй бүтээгдэхүүн'],['Хөргөлт','-10…+35°C'],['Дэлгэц','21,5 инч'],['Үйлдлийн систем','Android/Linux'],['Цахилгаан','220V/50Hz, 1500W'],['Холболт','WiFi / 4G / LAN'],['Хэмжээ','1300×1800×888 мм']], n:'210P загвар 2–3 бүтээгдэхүүнийг нэг дор худалдан авах боломжтой багцлах шийдэлтэй тул худалдан авалтын хугацааг хэмнэнэ.' },
+  { code:'MTM-S-310', kind:'Хүнс, ундааны автомат', img:'s310-classic', r:[['Багтаамж','600 гаруй бүтээгдэхүүн'],['Хөргөлт','-10…+35°C'],['Дэлгэц','21,5 инч'],['Үйлдлийн систем','Android/Linux'],['Цахилгаан','220V/50Hz, 1500W'],['Холболт','WiFi / 4G / LAN'],['Хэмжээ','1800×1800×890 мм']] },
+  { code:'MTM-S-310P', kind:'Хүнс, ундааны автомат', img:'s310p', r:[['Багтаамж','600 гаруй бүтээгдэхүүн'],['Хөргөлт','-10…+35°C'],['Дэлгэц','21,5 инч'],['Үйлдлийн систем','Android/Linux'],['Цахилгаан','220V/50Hz, 1500W'],['Холболт','WiFi / 4G / LAN'],['Хэмжээ','1937×1800×937 мм']], n:'310P загвар 2–3 бүтээгдэхүүнийг нэг дор худалдан авах боломжтой багцлах шийдэлтэй тул худалдан авалтын хугацааг хэмнэнэ.' },
 ];
 const MC_ICO = [['snow', 'Хөргөлт'], ['touch', 'Мэдрэгч дэлгэц'], ['wifi', 'Үнэгүй WiFi']]; // PDF-ийн нүүр хуудсан дээрх дүрс
 (() => {
   const list = $('#mcList'), detail = $('#mcDetail');
   let cur = -1;
   const items = () => [...list.children];
-  const price = m => m.p ? `<dl class="mc-price">${m.p.map(([n, v]) => `<div><dt>${n}</dt><dd>${v}</dd></div>`).join('')}</dl>` : '';
-  const body = m => `<div class="mc-detail-top"><img src="img/machines/${m.img}.webp" alt=""><div><h3>${m.code}</h3>${m.kind ? `<p class="mc-kind">${m.kind}</p>` : ''}<div class="mc-buy">${price(m)}<div class="mc-acts"><a class="mc-cart" href="#contact" data-model="${m.code}" aria-label="${m.code} захиалах"><i class="ph ph-shopping-cart-simple" aria-hidden="true"></i></a></div></div></div></div>
+  const body = m => `<div class="mc-detail-top"><img src="img/machines/${m.img}.webp" alt=""><div><h3>${m.code}</h3>${m.kind ? `<p class="mc-kind">${m.kind}</p>` : ''}<div class="mc-buy"><div class="mc-acts"><a class="mc-cart" href="#contact" data-model="${m.code}" aria-label="${m.code} захиалах"><i class="ph ph-shopping-cart-simple" aria-hidden="true"></i></a></div></div></div></div>
     ${m.n ? `<p class="mc-feature">${m.n}</p>` : ''}
     <div class="mc-ico">${MC_ICO.map(([f, t]) => `<img src="img/icons/${f}.webp" alt="${t}" title="${t}">`).join('')}</div>
     <dl class="mc-specs">${m.r.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>`;
@@ -191,7 +190,7 @@ const MC_ICO = [['snow', 'Хөргөлт'], ['touch', 'Мэдрэгч дэлгэ
     [...detail.children].forEach((d, k) => { d.classList.toggle('on', k === i); d.toggleAttribute('inert', k !== i); d.setAttribute('aria-hidden', k !== i); });
     if (scroll) { const t = items()[i]; list.scrollTo({ top: t.offsetTop - 2, left: t.offsetLeft - 2, behavior: RM ? 'auto' : 'smooth' }); }
   };
-  list.innerHTML = MC.map((m, i) => `<button type="button" class="mc-item" role="option" data-i="${i}" aria-selected="false" tabindex="-1"><img src="img/machines/${m.img}.webp" alt="" loading="lazy"><span><b>${m.code}</b>${m.kind ? `<small>${m.kind}</small>` : ''}${m.p ? `<small class="mc-lp">${m.p[m.p.length - 1][1]}${m.p.length > 1 ? '-аас' : ''}</small>` : ''}</span></button>`).join('');
+  list.innerHTML = MC.map((m, i) => `<button type="button" class="mc-item" role="option" data-i="${i}" aria-selected="false" tabindex="-1"><img src="img/machines/${m.img}.webp" alt="" loading="lazy"><span><b>${m.code}</b>${m.kind ? `<small>${m.kind}</small>` : ''}</span></button>`).join('');
   list.addEventListener('click', e => { const b = e.target.closest('.mc-item'); if (b) pick(+b.dataset.i, false); });
   detail.addEventListener('click', e => {
     const cart = e.target.closest('.mc-cart');

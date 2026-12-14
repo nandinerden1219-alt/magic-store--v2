@@ -169,11 +169,6 @@ img{max-width:100%}
 .mc-detail-top img{display:block;width:100%;max-height:calc(22svh / var(--z,1));object-fit:contain}
 .mc-detail h3{font-size:clamp(24px,2.6vw,34px);font-weight:600;line-height:1.1;letter-spacing:-.03em}
 .mc-kind{margin-top:var(--sp-2);color:var(--ink-2)}
-.mc-price{display:flex;flex-wrap:wrap;gap:var(--sp-2) var(--sp-5);margin-top:var(--sp-3)}
-.mc-price div{display:grid}
-.mc-price dt{font-size:13px;color:var(--ink-2)}
-.mc-price dd{font-size:clamp(20px,2.2vw,26px);font-weight:700;letter-spacing:-.02em;color:var(--brand);font-variant-numeric:tabular-nums;white-space:nowrap}
-.mc-item .mc-lp{margin-top:2px;font-weight:600;color:var(--brand)}
 .mc-ico{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-3) var(--sp-5)}
 .mc-ico img{display:block;height:28px;width:auto}
 .mc-specs div{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:var(--sp-3);padding:6px 0;font-size:14px;line-height:1.4;border-top:1px solid var(--line)}
@@ -181,7 +176,6 @@ img{max-width:100%}
 .mc-specs dd{font-weight:500}
 .mc-feature{padding:10px var(--sp-4);border-radius:var(--r-m);background:var(--lav);font-size:15px;font-weight:500;line-height:1.5;color:var(--ink)} /* P загварын онцлог: дээр, тод */
 .mc-buy{display:flex;align-items:flex-end;gap:var(--sp-5);margin-top:var(--sp-3)}
-.mc-buy .mc-price{flex-direction:column;gap:var(--sp-2);margin-top:0} /* 2 үнэтэй бол дээр доороо; сагс үргэлж төгсгөлд */
 .mc-acts{display:flex;gap:10px}
 .mc-cart{width:48px;height:48px;border-radius:12px;display:grid;place-items:center;font-size:22px;transition:background .2s,color .2s,transform .15s}
 .mc-cart{background:#26242b;color:#fff;text-decoration:none}
@@ -371,7 +365,7 @@ textarea.big{height:auto;min-height:64px;padding:16px 22px;resize:vertical;line-
   .mc-detail{min-height:0;padding:var(--sp-5);border-left:0;border-radius:var(--r-l);background:var(--lav)}
   .mc-detail-top{grid-template-columns:1fr;justify-items:center;text-align:center;gap:var(--sp-4)}
   .mc-detail-top img{width:auto;max-width:100%;height:auto;max-height:240px}
-  .mc-price,.mc-ico{justify-content:center}
+  .mc-ico{justify-content:center}
   .mc-ico img{mix-blend-mode:multiply} /* дүрсний цагаан дэвсгэр нил карт дээр хайрцаг болж харагдахгүй */
   .mc-buy{justify-content:center}
   .mc-feature{background:#fff;text-align:left} /* нил карт дотор цагаанаар тодорно */
